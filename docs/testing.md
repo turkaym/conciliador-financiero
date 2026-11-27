@@ -107,3 +107,9 @@ Pytest and Vitest print their own test counts. The build prints the generated bu
 | Pytest reports import or package errors | Reinstall the existing backend test dependencies into `backend/.venv`; the runner does not repair environments. |
 | Vitest or Vite cannot resolve a package | Install the locked frontend dependencies with `npm --prefix frontend ci`. |
 | A suite or build fails | Read the first failing command's output, fix that failure, and rerun the runner. Later stages intentionally do not execute after a failure. |
+
+If the repository backend environment is unavailable, point the runner to a clean external environment; relative paths are resolved from the repository root, and absolute paths are accepted:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1 -BackendPython "C:\path\to\clean-venv\Scripts\python.exe"
+```

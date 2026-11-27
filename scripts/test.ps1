@@ -1,15 +1,27 @@
+param(
+    [string]$BackendPython
+)
+
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $repositoryRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
-$backendPython = Join-Path $repositoryRoot "backend\.venv\Scripts\python.exe"
+$defaultBackendPython = Join-Path $repositoryRoot "backend\.venv\Scripts\python.exe"
+$selectedBackendPython = if ([string]::IsNullOrWhiteSpace($BackendPython)) {
+    $defaultBackendPython
+} elseif ([System.IO.Path]::IsPathRooted($BackendPython)) {
+    $BackendPython
+} else {
+    Join-Path $repositoryRoot $BackendPython
+}
 $backendTests = Join-Path $repositoryRoot "backend\tests"
 $frontendPackage = Join-Path $repositoryRoot "frontend\package.json"
 $npm = Get-Command "npm.cmd" -ErrorAction SilentlyContinue
 
-if (-not (Test-Path -LiteralPath $backendPython -PathType Leaf)) {
-    throw "Backend virtual-environment Python was not found at '$backendPython'. Create backend/.venv and install backend[test]."
+if (-not (Test-Path -LiteralPath $selectedBackendPython -PathType Leaf)) {
+    throw "Selected backend Python executable was not found at '$selectedBackendPython'. Create the environment and install backend[test], or pass a valid -BackendPython path."
 }
+$selectedBackendPython = (Resolve-Path -LiteralPath $selectedBackendPython).Path
 
 if (-not (Test-Path -LiteralPath $backendTests -PathType Container)) {
     throw "Backend tests were not found at '$backendTests'. Confirm the repository checkout is complete."
@@ -29,7 +41,7 @@ try {
     $locationChanged = $true
 
     Write-Host "[1/3] Running backend pytest suite..."
-    & $backendPython -m pytest "backend\tests" -q
+    & $selectedBackendPython -m pytest "backend\tests" -q
     if ($LASTEXITCODE -ne 0) {
         throw "Backend pytest failed with exit code $LASTEXITCODE. Review the pytest output above."
     }

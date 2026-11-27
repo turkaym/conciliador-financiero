@@ -33,7 +33,7 @@ Testing instructions are currently distributed across the root README, component
 - Strategy: `ask-on-risk`.
 - Forecast: approximately 180 authored changed lines.
 - Chained PRs: not expected.
-- Work unit: documentation, runner, verification evidence, and task record in one commit.
+- Work unit: implementation in one commit, followed by one corrective clean-environment verification commit.
 
 ## Tasks
 
@@ -43,29 +43,36 @@ Testing instructions are currently distributed across the root README, component
 - [x] **TESTDOC-02 — Add the PowerShell runner**
   - Route: delegated under the same writer as TESTDOC-01.
   - Acceptance: `scripts/test.ps1` resolves the repository root, fails fast, validates required tools/files, and runs backend tests, frontend tests, and the frontend production build.
-- [ ] **TESTDOC-03 — Link and verify**
+- [x] **TESTDOC-03 — Link and verify**
   - Route: delegated under the same writer as TESTDOC-01.
   - Acceptance: `README.md` links the guide and runner; the runner completes successfully; Markdown and PowerShell changes pass structural checks.
-  - Status: README and structural acceptance are complete, but the full runner is blocked by the existing backend virtual environment.
+  - Status: complete using a clean external Python 3.11 virtual environment through the runner's optional `-BackendPython` parameter.
 
 ## Verification Evidence
 
-- `powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1` from the repository root: failed fast during backend collection as designed; pytest exit code `4`, runner exit code `1`.
-- Backend blocker: `ImportError: cannot import name 'ArgsKwargs' from 'pydantic_core._pydantic_core'`; the existing environment reports Python `3.11.9`, `pydantic` `2.14.1`, and `pydantic_core` `2.50.1`.
-- Because the runner is fail-fast, its frontend and build stages did not execute after the backend failure.
-- `npm --prefix frontend test`: passed independently with `5` test files and `17` tests.
-- `npm --prefix frontend run build`: passed independently with `47` modules transformed.
+- Initial repository-environment run: failed fast during backend collection as designed; pytest exit code `4`, runner exit code `1`.
+- Initial blocker: `ImportError: cannot import name 'ArgsKwargs' from 'pydantic_core._pydantic_core'`; the existing environment reports Python `3.11.9`, `pydantic` `2.14.1`, and `pydantic_core` `2.50.1`.
+- The initial independent frontend checks passed with `5` test files, `17` tests, and a `47`-module production build.
 - PowerShell AST parser: passed with `0` errors.
-- `git diff --check`: passed with exit code `0`; Git emitted only the existing Windows LF-to-CRLF working-copy notice for `README.md`.
-- Docker, PostgreSQL, application servers, installs, database operations, and remote calls were not run.
+- `git diff --check`: passed with exit code `0`; Git emitted only Windows LF-to-CRLF working-copy notices for the three changed files.
+- Authorized-path check: passed with only `scripts/test.ps1`, `docs/testing.md`, and `odd/tasks/testing-guide-runner.md` changed.
+- Docker, PostgreSQL, application servers, database operations, and application remote calls were not run; only the authorized clean-temp dependency install contacted package sources.
+- Clean verification environment: `C:\Users\marco\AppData\Local\Temp\opencode\conciliador-test-venv` with Python `3.11.9`; the repository `backend/.venv` was preserved.
+- `C:\Users\marco\AppData\Local\Temp\opencode\conciliador-test-venv\Scripts\python.exe -m pip install -e "backend[test]"`: passed from the repository root.
+- `C:\Users\marco\AppData\Local\Temp\opencode\conciliador-test-venv\Scripts\python.exe -m pip check`: passed with `No broken requirements found.`
+- `powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1 -BackendPython "C:\Users\marco\AppData\Local\Temp\opencode\conciliador-test-venv\Scripts\python.exe"`: passed all three stages.
+- Backend pytest: `44 passed`, `1` deprecation warning, in `6.65s`.
+- Frontend Vitest: `5` test files and `17` tests passed in `8.26s`.
+- Frontend production build: passed with `47` modules transformed in `1.27s`.
 
 ## Route Evidence
 
 - One bounded writer handled TESTDOC-01 through TESTDOC-03 because the guide, runner, README link, and verification record form one reviewable work unit.
-- Changes remained within the four authorized paths.
-- Runtime harness: the new runner was invoked from the repository root and demonstrated fail-fast behavior at the backend dependency error.
+- The implementation remained within its four authorized paths; this corrective verification changed only its three currently authorized paths.
+- Runtime harness: the runner was invoked from the repository root with a clean external Python executable and completed backend pytest, frontend Vitest, and the production build.
 - Rollback boundary: remove `docs/testing.md` and `scripts/test.ps1`, then revert the testing links in `README.md` and this task record.
-- Commit: recorded by Git history.
+- Implementation commit: `7afe7fa4d4a69ca0b3172ffd83acbf96f391181c` (`docs(testing): add guide and test runner`).
+- Verification commit: recorded by Git history as `docs(testing): verify runner in clean environment`.
 
 ## Progress
 
@@ -74,7 +81,9 @@ Testing instructions are currently distributed across the root README, component
 - Windows PowerShell 5.1 runner created with prerequisite checks, root-relative execution, native exit-code handling, and location restoration.
 - Root README linked to the guide and runner without duplicating the technical guide.
 - Full verification attempted; frontend and structural checks passed, while backend collection exposed an out-of-scope environment mismatch.
+- Runner extended with an optional backend Python path while retaining the repository virtual environment as its default.
+- Full clean-environment verification passed without modifying the existing repository virtual environment.
 
 ## Next Step
 
-Repair the existing backend virtual environment outside this work unit, rerun `powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1`, and complete TESTDOC-03 when all three stages pass.
+Optionally push the completed branch and open a pull request, subject to explicit user approval.
