@@ -139,10 +139,10 @@ La API queda en `http://localhost:8000`, el frontend en `http://localhost:5173` 
 
 ## Pruebas
 
+La guía técnica canónica explica el alcance, aislamiento, limitaciones y resolución de problemas: [Guía de pruebas](docs/testing.md).
+
 ```powershell
-backend\.venv\Scripts\python.exe -m pytest backend\tests -q
-npm --prefix frontend test -- --run
-npm --prefix frontend run build
+powershell -ExecutionPolicy Bypass -File .\scripts\test.ps1
 ```
 
 Última validación local de esta rama:
@@ -161,6 +161,7 @@ Los CSV están documentados en [docs/segunda-entrega/csv/README.md](docs/segunda
 ## Documentación
 
 - [Guía funcional y de demostración](docs/conciliador-mvp-guide.md)
+- [Guía técnica de pruebas](docs/testing.md)
 - [Alcance y módulos](docs/segunda-entrega/01-alcance-y-modulos.md)
 - [Requerimientos](docs/segunda-entrega/02-requerimientos.md)
 - [Reglas de negocio](docs/segunda-entrega/03-reglas-de-negocio.md)
