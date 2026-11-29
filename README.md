@@ -2,6 +2,10 @@
 
 Proyecto académico de la Tecnicatura Universitaria en Programación (UTN). La aplicación permite importar movimientos bancarios y comprobantes, detectar coincidencias, confirmar o revertir conciliaciones y conservar trazabilidad.
 
+## Video de presentación
+
+[Ver la demostración completa del proyecto](https://drive.google.com/file/d/1Ij-BFile75mecSgLqLdgR526CwpxzsJm/view?usp=sharing)
+
 ## Estado actual
 
 El MVP está implementado y validado localmente. La rama de trabajo incorpora:
