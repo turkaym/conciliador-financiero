@@ -81,7 +81,7 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - `d9cd6bd` (`test(postgres): isolate integration verification`).
   - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 358 changed lines from merged boundary `85511b8`.
 
-- [ ] **FDC-03 — Produce the final academic report**
+- [x] **FDC-03 — Produce the final academic report**
   - Route: delegated direct.
   - Trigger evidence: research, synthesis, report source, generated PDF, and cross-document consistency require broad context.
   - Acceptance:
@@ -91,7 +91,15 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - A reproducible generation command or script.
     - Stale `docs/conciliador-mvp-guide.pdf` is replaced or removed.
   - Verification: PDF opens, text is extractable, links resolve, and source/PDF claims match the repository.
-  - Commit: pending.
+  - Evidence:
+    - Source: `docs/informe-final-conciliador.html` provides the supplied academic metadata, executive summary, validation boundary, actual scope, domain and rules, justified architecture, module implementation, verification, results, limitations, future work, deployment status, video, conclusions, and references in neutral Spanish.
+    - Validation boundary: the report explicitly states that no interviews, surveys, or real-user field validation occurred; documentary sources establish process and format context but do not prove demand among Argentine users or any business outcome.
+    - PDF: `docs/informe-final-conciliador.pdf` was generated locally as 12 readable pages; text extraction succeeded, required links are rendered as hyperlinks, the file starts with `%PDF-`, and its observed size is 202,473 bytes.
+    - Toolchain: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1` completed with Microsoft Edge `158.0.4370.45`, without network access or package installation.
+    - Checks: backend full command produced `49 passed`, `1 warning`, and `1 error` because the real PostgreSQL test intentionally requires `POSTGRES_TEST_URL`; the dedicated PostgreSQL harness passed `1` test in `0.89s` and confirmed cleanup. Frontend passed `17` tests across `5` files, and the production build transformed `47` modules successfully.
+    - Replacement: stale `docs/conciliador-mvp-guide.pdf` was removed; the Markdown guide remains unchanged.
+    - Review slicing: the report source, reproducible generator, generated PDF, stale-PDF removal, and task evidence form one inseparable report work unit. The final count is 515 authored changed lines, excluding generated PDF content, so recommend `size:exception` rather than separating source from its generated artifact.
+  - Commit: pending parent closure.
 
 - [ ] **FDC-04 — Deploy and validate the current Render revision**
   - Route: delegated direct command execution under the authorized Render target/session.
@@ -134,7 +142,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-11-30: User selected successive PRs to `main` as the chain strategy.
 - 2026-11-30: FDC-01 completed with source-specific Mercado Pago demo cases, backend-only synthetic fixtures, focused import coverage, and professor-facing instructions.
 - 2026-11-30: FDC-02 completed locally with a disposable PostgreSQL 16 harness proving critical proposal/reconciliation triggers; publication waits for PR #21 to merge.
+- 2026-11-30: FDC-03 completed locally with a neutral-Spanish academic report, a reproducible Edge-generated 12-page PDF, explicit documentary/technical validation limits, and removal of the stale English guide PDF.
 
 ## Next step
 
-After PR #21 merges, rebase FDC-02 onto updated `main`, publish its independent PR, and then begin the final-report work unit.
+Proceed with FDC-04 by verifying the current revision through the authorized Render blueprint; do not treat the historical public URLs as evidence of current availability.
