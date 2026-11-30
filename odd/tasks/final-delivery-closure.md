@@ -55,7 +55,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - GREEN: `python -m pytest backend\tests\test_mvp04.py -q` passed 12 tests; the production-like Mercado Pago templates include the `ISO_DATETIME` and decimal metadata defined by the seed.
     - Headers: valid, invalid-row, and duplicate movement cases exactly match the active Mercado Pago movement header; the incompatible movement case intentionally uses the active Mercado Pago receipt header.
     - Environment note: `backend\.venv\Scripts\python.exe -m pytest backend\tests\test_mvp04.py -q` cannot collect because the existing virtualenv's `pydantic_core` cannot import `ArgsKwargs`; no environment repair belongs to this bounded work unit.
-  - Commit: pending.
+  - Commit: `075c587ef603dc7a2778cc27b23e6a0333b82964` (`test(csv): align demo cases with active templates`).
+  - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 277 changed lines from boundary `9e6f1af`.
 
 - [ ] **FDC-02 — Exercise critical triggers on PostgreSQL**
   - Route: delegated direct.
@@ -122,4 +123,4 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 
 ## Next step
 
-Record the FDC-01 commit identity and review this first work unit before beginning FDC-02.
+Publish and review the FDC-01 PR before beginning FDC-02 from the updated `main` branch.
