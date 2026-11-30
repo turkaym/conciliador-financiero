@@ -74,7 +74,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - GREEN direct: with the explicit isolated URL set, `python -m pytest backend\tests\integration\test_postgresql_triggers.py -q` passed `1` test in `0.52s` against PostgreSQL `16.14 (Debian 16.14-1.pgdg13+1)`.
     - Invariants: an active reconciliation rejects a still-generated proposal, and inserting it after confirmation changes another generated proposal sharing the movement to `CADUCADA` with a decision timestamp.
     - Isolation: both disposable containers were removed; the direct verification container query returned no remaining container, and no development or production database was addressed.
-  - Commit: pending parent commit identity.
+  - Commit: `2c1fa8b71998d3d956663a873e4404a68104510b` (`test(postgres): verify critical database triggers`).
+  - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 338 changed lines from boundary `ed18a06`.
 
 - [ ] **FDC-03 — Produce the final academic report**
   - Route: delegated direct.
@@ -128,7 +129,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-11-30: Feature branch `feat/final-delivery-closure` created from `origin/main` at `9e6f1af`.
 - 2026-11-30: User selected successive PRs to `main` as the chain strategy.
 - 2026-11-30: FDC-01 completed with source-specific Mercado Pago demo cases, backend-only synthetic fixtures, focused import coverage, and professor-facing instructions.
+- 2026-11-30: FDC-02 completed locally with a disposable PostgreSQL 16 harness proving critical proposal/reconciliation triggers; publication waits for PR #21 to merge.
 
 ## Next step
 
-Publish and review the FDC-01 PR before beginning FDC-02 from the updated `main` branch.
+After PR #21 merges, rebase FDC-02 onto updated `main`, publish its independent PR, and then begin the final-report work unit.
