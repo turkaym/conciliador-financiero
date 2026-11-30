@@ -58,15 +58,23 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
   - Commit: `075c587ef603dc7a2778cc27b23e6a0333b82964` (`test(csv): align demo cases with active templates`).
   - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 277 changed lines from boundary `9e6f1af`.
 
-- [ ] **FDC-02 — Exercise critical triggers on PostgreSQL**
+- [x] **FDC-02 — Exercise critical triggers on PostgreSQL**
   - Route: delegated direct.
   - Trigger evidence: new integration harness and test logic across multiple non-trivial files.
   - Acceptance:
     - At least one automated test executes the real PostgreSQL schema and triggers.
     - The test proves critical proposal/reconciliation invariants rather than SQLite emulation.
     - Local and CI execution instructions are documented, with an honest skip/failure policy when PostgreSQL is unavailable.
-  - Verification: run the PostgreSQL integration command against an isolated database.
-  - Commit: pending.
+  - Prerequisites: a running Docker engine able to pull `postgres:16`, Python 3.11 or newer, and the existing backend/test dependencies from `backend/pyproject.toml`.
+  - Reproducible command: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-postgresql.ps1`. The script binds a disposable PostgreSQL 16 container to a random localhost port, sets an in-process `POSTGRES_TEST_URL`, runs the focused test, and removes the container in `finally` even when the test fails.
+  - Direct test policy: `python -m pytest backend\tests\integration\test_postgresql_triggers.py -q` requires an explicitly set `POSTGRES_TEST_URL` targeting PostgreSQL 16 on localhost and a database whose name begins with `fdc02_`. Missing or unsafe configuration fails the test; it never skips or substitutes SQLite. The test creates and drops its own uniquely named schema.
+  - Evidence:
+    - Genuine RED: the first PostgreSQL run loaded the schema but failed because the harness called Psycopg's cursor-only `executemany()` API on a connection; the container was still removed. No product schema defect was exposed.
+    - GREEN harness: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-postgresql.ps1` passed `1` test in `0.72s` against the `postgres:16` image and printed cleanup confirmation.
+    - GREEN direct: with the explicit isolated URL set, `python -m pytest backend\tests\integration\test_postgresql_triggers.py -q` passed `1` test in `0.52s` against PostgreSQL `16.14 (Debian 16.14-1.pgdg13+1)`.
+    - Invariants: an active reconciliation rejects a still-generated proposal, and inserting it after confirmation changes another generated proposal sharing the movement to `CADUCADA` with a decision timestamp.
+    - Isolation: both disposable containers were removed; the direct verification container query returned no remaining container, and no development or production database was addressed.
+  - Commit: pending parent commit identity.
 
 - [ ] **FDC-03 — Produce the final academic report**
   - Route: delegated direct.
