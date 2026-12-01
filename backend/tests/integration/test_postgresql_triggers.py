@@ -9,6 +9,7 @@ from psycopg import sql
 
 TEST_URL_ENV = "POSTGRES_TEST_URL"
 TEST_DATABASE_PREFIX = "fdc02_"
+pytestmark = pytest.mark.postgresql
 
 
 @pytest.fixture(scope="module")

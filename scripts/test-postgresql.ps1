@@ -44,6 +44,12 @@ try {
         throw "PostgreSQL did not become ready within 30 seconds."
     }
 
+    $postgresVersion = & docker exec $containerName `
+        psql --username postgres --dbname $databaseName --tuples-only --no-align `
+        --command "SHOW server_version"
+    Assert-LastExitCode "PostgreSQL version check"
+    Write-Host "PostgreSQL version: $($postgresVersion.Trim())"
+
     $portMapping = & docker port $containerName "5432/tcp"
     Assert-LastExitCode "PostgreSQL port discovery"
     if ($portMapping -notmatch ':(\d+)\s*$') {
@@ -52,7 +58,10 @@ try {
     $hostPort = $Matches[1]
     $env:POSTGRES_TEST_URL = "postgresql://postgres:$password@127.0.0.1:$hostPort/$databaseName"
 
-    & python -m pytest backend\tests\integration\test_postgresql_triggers.py -q
+    & python -m pytest `
+        backend\tests\integration\test_postgresql_triggers.py `
+        -m postgresql `
+        -q
     Assert-LastExitCode "PostgreSQL trigger integration test"
 }
 finally {
