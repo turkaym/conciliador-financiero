@@ -26,3 +26,7 @@ packages = ["app"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = ["-m", "not postgresql"]
+markers = [
+    "postgresql: requires an explicitly configured isolated PostgreSQL 16 database",
+]
