@@ -74,8 +74,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - GREEN direct: with the explicit isolated URL set, `python -m pytest backend\tests\integration\test_postgresql_triggers.py -q` passed `1` test in `0.52s` against PostgreSQL `16.14 (Debian 16.14-1.pgdg13+1)`.
     - Invariants: an active reconciliation rejects a still-generated proposal, and inserting it after confirmation changes another generated proposal sharing the movement to `CADUCADA` with a decision timestamp.
     - Isolation: both disposable containers were removed; the direct verification container query returned no remaining container, and no development or production database was addressed.
-  - Commit: `2c1fa8b71998d3d956663a873e4404a68104510b` (`test(postgres): verify critical database triggers`).
-  - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 338 changed lines from boundary `ed18a06`.
+  - Commit: `58c8266` (`test(postgres): verify critical database triggers`, rebased onto merged PR #21).
+  - RDD assessment: pending refresh against merged boundary `85511b8`.
 
 - [ ] **FDC-03 — Produce the final academic report**
   - Route: delegated direct.
