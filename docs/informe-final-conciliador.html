@@ -165,6 +165,14 @@
       border-left-color: var(--blue);
       background: var(--blue-light);
     }
+    .reserved-writing-area {
+      min-height: 30mm;
+      border: 1px dashed var(--line);
+      margin: 3mm 0 5mm;
+    }
+    .reserved-block {
+      page-break-inside: avoid;
+    }
     .architecture {
       margin: 5mm 0;
       padding: 5mm;
@@ -382,18 +390,24 @@
 
     <section>
       <h2>9. Implementado y trabajo futuro</h2>
+      <h3>9.1 Implementado en el MVP</h3>
       <table>
-        <thead><tr><th>Implementado en el MVP</th><th>Trabajo futuro sujeto a validación</th></tr></thead>
+        <thead><tr><th>Capacidades implementadas</th></tr></thead>
         <tbody>
-          <tr><td>CSV por plantillas versionadas, validación y deduplicación.</td><td>Adaptadores mantenibles para nuevos formatos e integraciones autorizadas.</td></tr>
-          <tr><td>Modelo canónico 1:1 y matching ARS determinístico.</td><td>Multimoneda, relaciones 1:N/N:M y reglas configurables, si el dominio lo exige.</td></tr>
-          <tr><td>Confirmación humana, conciliación manual y reversión.</td><td>Motivos estructurados para diferencias manuales y flujos de aprobación por roles.</td></tr>
-          <tr><td>Auditoría, historial y exportación CSV.</td><td>Métricas, reportes contables validados y políticas de retención.</td></tr>
-          <tr><td>Pruebas locales y trigger crítico en PostgreSQL 16.</td><td>Pruebas concurrentes, seguridad, carga, recuperación y observabilidad.</td></tr>
-          <tr><td>Blueprint de despliegue académico.</td><td>Verificación de revisión vigente, endurecimiento y estrategia operativa.</td></tr>
-          <tr><td>Validación documental y técnica.</td><td>Entrevistas, pruebas de tareas y piloto controlado con consentimiento y métricas previamente definidas.</td></tr>
+          <tr><td>CSV por plantillas versionadas, validación y deduplicación.</td></tr>
+          <tr><td>Modelo canónico 1:1 y matching ARS determinístico.</td></tr>
+          <tr><td>Confirmación humana, conciliación manual y reversión.</td></tr>
+          <tr><td>Auditoría, historial y exportación CSV.</td></tr>
+          <tr><td>Pruebas locales y trigger crítico en PostgreSQL 16.</td></tr>
+          <tr><td>Blueprint de despliegue académico.</td></tr>
+          <tr><td>Validación documental y técnica.</td></tr>
         </tbody>
       </table>
+      <div class="reserved-block">
+        <h3>9.2 Trabajo futuro</h3>
+        <p>Sección reservada para la contribución de Hugo Tcach.</p>
+        <div class="reserved-writing-area" aria-label="Espacio reservado para la contribución de Hugo Tcach"></div>
+      </div>
     </section>
 
     <section>

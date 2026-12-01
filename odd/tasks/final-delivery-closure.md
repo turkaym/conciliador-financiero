@@ -81,7 +81,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - `d9cd6bd` (`test(postgres): isolate integration verification`).
   - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 358 changed lines from merged boundary `85511b8`.
 
-- [x] **FDC-03 — Produce the final academic report**
+- [ ] **FDC-03 — Produce the final academic report**
+  - Status: reopened because Hugo Tcach's future-work contribution and the subsequent final PDF regeneration and review remain pending.
   - Route: delegated direct.
   - Trigger evidence: research, synthesis, report source, generated PDF, and cross-document consistency require broad context.
   - Acceptance:
@@ -92,13 +93,15 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Stale `docs/conciliador-mvp-guide.pdf` is replaced or removed.
   - Verification: PDF opens, text is extractable, links resolve, and source/PDF claims match the repository.
   - Evidence:
-    - Source: `docs/informe-final-conciliador.html` provides the supplied academic metadata, executive summary, validation boundary, actual scope, domain and rules, justified architecture, module implementation, verification, results, limitations, future work, deployment status, video, conclusions, and references in neutral Spanish.
+    - Source: `docs/informe-final-conciliador.html` provides the supplied academic metadata, executive summary, validation boundary, actual scope, domain and rules, justified architecture, module implementation, verification, results, limitations, implemented-work record, deployment status, video, conclusions, and references in neutral Spanish. Its future-work section is intentionally reserved for Hugo Tcach.
     - Validation boundary: the report explicitly states that no interviews, surveys, or real-user field validation occurred; documentary sources establish process and format context but do not prove demand among Argentine users or any business outcome.
-    - PDF: `docs/informe-final-conciliador.pdf` was regenerated locally as 12 readable pages; text extraction succeeded, required links are rendered as hyperlinks, the file starts with `%PDF-`, and its corrected observed size is 204,791 bytes.
+    - Prior PDF: `docs/informe-final-conciliador.pdf` was regenerated locally as 12 readable pages; text extraction succeeded, required links were rendered as hyperlinks, the file started with `%PDF-`, and its corrected observed size was 204,791 bytes.
     - Toolchain: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1` completed with Microsoft Edge `158.0.4370.45`, without network access or package installation.
     - Checks: the ordinary backend suite passed `49` tests with `1` declared PostgreSQL integration test deselected; the dedicated marker-selected harness independently passed `1` test in `0.89s` against PostgreSQL `16.14 (Debian 16.14-1.pgdg13+1)` and confirmed cleanup. Frontend passed `17` tests across `5` files, and the production build transformed `47` modules successfully.
     - Replacement: stale `docs/conciliador-mvp-guide.pdf` was removed; the Markdown guide remains unchanged.
     - Review slicing: the report source, reproducible generator, generated PDF, stale-PDF removal, and task evidence form one inseparable report work unit. The final count is 515 authored changed lines, excluding generated PDF content, so recommend `size:exception` rather than separating source from its generated artifact.
+    - Reopening decision: Hugo Tcach will personally author the future-work content. Final regeneration and review must occur after his contribution, so the report is not submission-complete.
+    - Reserved-section PDF: the current interim artifact was regenerated with Microsoft Edge `158.0.4370.45`; it starts with `%PDF-`, is 205,810 bytes across 12 readable pages, exposes extractable text and the existing links, and visibly leaves Hugo's future-work writing area empty.
   - Commits:
     - `a0eb9cc6eda58367cdc3804305b52d048331dad4` (`docs(report): add final academic report`).
     - `2525309698dd98cbee3d909ff7bdc2dc3ba9d12f` (`test(postgres): isolate integration verification`).
@@ -155,7 +158,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-11-30: FDC-02 completed locally with a disposable PostgreSQL 16 harness proving critical proposal/reconciliation triggers; publication waits for PR #21 to merge.
 - 2026-11-30: FDC-03 completed locally with a neutral-Spanish academic report, a reproducible Edge-generated 12-page PDF, explicit documentary/technical validation limits, and removal of the stale English guide PDF.
 - 2026-12-01: FDC-04 reached partial deployment evidence: current `main` is live on the frontend, while the API deployment failed because the associated Render PostgreSQL resource is suspended and unresolvable; health, login, and downstream smoke validation remain blocked.
+- 2026-12-01: FDC-03 reopened by user decision; its prior evidence and review history remain valid, but Hugo Tcach's future-work contribution and a subsequent final regeneration/review are pending.
 
 ## Next step
 
-Recover or replace only the authorized blueprint's suspended PostgreSQL resource, redeploy API commit `9e6f1afd98625edd6e2397b066bf0853974b193a`, and resume FDC-04 from API health and authenticated smoke validation.
+Wait for Hugo Tcach to complete the reserved future-work section, then regenerate and review the final report before deployment work resumes.
