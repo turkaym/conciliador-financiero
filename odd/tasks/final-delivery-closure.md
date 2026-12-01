@@ -112,7 +112,15 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Frontend and API health are reachable.
     - Login, representative import, proposal, reconciliation, audit, and reversal smoke paths are observed or failures are documented.
   - Verification: record exact public URLs, deployed revision, health result, and smoke evidence.
-  - Commit: N/A unless deployment documentation/configuration changes are required.
+  - Evidence:
+    - Authorized tooling: Render CLI `v2.40.0` authenticated successfully and resolved only blueprint `exs-dbdsm3jncjis73dcflk0` (`conciliador-financiero-mvp`) in workspace `tea-dbdpcufb9u1s73b2h470`.
+    - Blueprint state: `in_sync`, auto-sync enabled, repository `turkaym/conciliador-financiero`, branch `feat/final-mvp`, last sync `2026-10-23T21:05:21.582745Z`; associated resources are API `srv-dbdsndnavr4c7399fhkg`, frontend `srv-dbdsn37avr4c7399efrg`, and PostgreSQL `dpg-dbdsn3favr4c7399eg20-a`.
+    - Frontend deploy: exact `origin/main` commit `9e6f1afd98625edd6e2397b066bf0853974b193a` deployed as `dep-dc7c2pe8bjmc73fnn2n0`; created `2026-12-01T12:45:25.767081Z`, finished `2026-12-01T12:46:01.878408Z`, terminal status `live`. `https://conciliador-frontend-8djd.onrender.com/` returned HTTP 200 with `text/html`, title `Conciliador | Acceso`, and the application root element.
+    - API deploy: exact commit `9e6f1afd98625edd6e2397b066bf0853974b193a` built successfully as `dep-dc7c2peq1p3s73el3da0`; created `2026-12-01T12:45:25.827118Z`, finished `2026-12-01T12:46:31.570570Z`, terminal status `update_failed`. Startup failed in `app.initialize_database` because the PostgreSQL host `dpg-dbdsn3favr4c7399eg20-a` could not be resolved.
+    - Database and API health: the associated free PostgreSQL resource reports `suspended` since its last update at `2026-11-22T22:23:09.696658Z`. Render retained API deploy `dep-dbhk0nh5efls738uc5mg` on commit `b1dcd4904e9eb4fc2873cfe54f9e8a0fa4d2f97f` as nominally `live`, but two bounded `/health` requests timed out, including one after a 60-second recovery interval.
+    - Authenticated smoke: the demo login request also timed out after the recovery interval. CSV import, proposal/matching, reconciliation, audit/history, and reversal were not attempted because no authenticated API session could be established; no application or database data was changed.
+    - Final state: frontend is healthy on current `main`; API is unavailable and not on current `main`; database is suspended. FDC-04 remains incomplete pending database recovery or replacement, API redeployment, and the remaining smoke flow.
+  - Commit: deployment evidence documentation only; no deployment configuration changed.
 
 - [ ] **FDC-05 — Complete README delivery entry points**
   - Route: delegated direct, grouped with report/deployment evidence where practical.
@@ -146,7 +154,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-11-30: FDC-01 completed with source-specific Mercado Pago demo cases, backend-only synthetic fixtures, focused import coverage, and professor-facing instructions.
 - 2026-11-30: FDC-02 completed locally with a disposable PostgreSQL 16 harness proving critical proposal/reconciliation triggers; publication waits for PR #21 to merge.
 - 2026-11-30: FDC-03 completed locally with a neutral-Spanish academic report, a reproducible Edge-generated 12-page PDF, explicit documentary/technical validation limits, and removal of the stale English guide PDF.
+- 2026-12-01: FDC-04 reached partial deployment evidence: current `main` is live on the frontend, while the API deployment failed because the associated Render PostgreSQL resource is suspended and unresolvable; health, login, and downstream smoke validation remain blocked.
 
 ## Next step
 
-Proceed with FDC-04 by verifying the current revision through the authorized Render blueprint; do not treat the historical public URLs as evidence of current availability.
+Recover or replace only the authorized blueprint's suspended PostgreSQL resource, redeploy API commit `9e6f1afd98625edd6e2397b066bf0853974b193a`, and resume FDC-04 from API health and authenticated smoke validation.
