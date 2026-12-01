@@ -13,7 +13,8 @@ from app.main import app
 from app.models import Base, DataSource, ImportTemplate, ImportedRecord, TemplateField, User, BankMovement, Receipt
 
 
-FIXTURES = Path(__file__).parents[2] / "docs" / "segunda-entrega" / "csv" / "fixtures"
+FIXTURES = Path(__file__).parent / "fixtures"
+DEMOS = Path(__file__).parents[2] / "docs" / "segunda-entrega" / "csv" / "templates"
 
 
 @pytest.fixture
@@ -26,17 +27,29 @@ def processing_client():
             User(id=2, email="other@conciliador.local", password_hash=PasswordHash.recommended().hash("Other1234!"), active=True),
             DataSource(id=1, source_type="BANCO", code="BANCO_DEMO", name="Banco demo", active=True),
             DataSource(id=2, source_type="COMPROBANTES", code="COMPROBANTES_DEMO", name="Comprobantes demo", active=True),
+            DataSource(id=3, source_type="BANCO", code="MERCADO_PAGO_MOVIMIENTOS", name="Mercado Pago", active=True),
+            DataSource(id=4, source_type="COMPROBANTES", code="MERCADO_PAGO_COMPROBANTES", name="Mercado Pago", active=True),
             ImportTemplate(id=1, source_id=1, name="movimientos", template_type="MOVIMIENTO", version=1, active=True),
             ImportTemplate(id=2, source_id=2, name="comprobantes", template_type="COMPROBANTE", version=1, active=True),
+            ImportTemplate(id=3, source_id=3, name="mercado_pago_movimientos", template_type="MOVIMIENTO", version=1, active=True),
+            ImportTemplate(id=4, source_id=4, name="mercado_pago_comprobantes", template_type="COMPROBANTE", version=1, active=True),
         ])
         movement_columns = [("id_externo", "TEXTO", False), ("fecha", "FECHA", True), ("monto", "DECIMAL", True), ("moneda", "MONEDA", True), ("referencia", "TEXTO", False), ("tipo_movimiento", "CATEGORIA", True)]
         receipt_columns = [("id_externo", "TEXTO", False), ("fecha", "FECHA", True), ("monto", "DECIMAL", True), ("moneda", "MONEDA", True), ("referencia", "TEXTO", False), ("clase", "CATEGORIA", True)]
+        mp_movement_columns = [("SOURCE_ID", "id_externo", "TEXTO", True, None, None), ("DATE", "fecha", "FECHA", True, "ISO_DATETIME", None), ("REAL_AMOUNT", "monto", "DECIMAL", True, None, "."), ("CURRENCY_ID", "moneda", "MONEDA", False, None, None), ("EXTERNAL_REFERENCE", "referencia", "TEXTO", False, None, None), ("TRANSACTION_TYPE", "tipo_operacion", "TEXTO", False, None, None)]
+        mp_receipt_columns = [("SOURCE_ID", "id_externo", "TEXTO", True, None, None), ("DATE", "fecha", "FECHA", True, "ISO_DATETIME", None), ("TRANSACTION_AMOUNT", "monto", "DECIMAL", True, None, "."), ("CURRENCY_ID", "moneda", "MONEDA", False, None, None), ("EXTERNAL_REFERENCE", "referencia", "TEXTO", False, None, None), ("TRANSACTION_TYPE", "tipo_operacion", "TEXTO", False, None, None)]
         session.add_all([
             TemplateField(id=index, template_id=1, source_column=column, canonical_field=column, data_type=data_type, required=required)
             for index, (column, data_type, required) in enumerate(reversed(movement_columns), 1)
         ] + [
             TemplateField(id=index + 10, template_id=2, source_column=column, canonical_field=column, data_type=data_type, required=required)
             for index, (column, data_type, required) in enumerate(reversed(receipt_columns), 1)
+        ] + [
+            TemplateField(id=index + 20, template_id=3, source_column=column, canonical_field=canonical, data_type=data_type, required=required, date_format=date_format, decimal_separator=decimal_separator)
+            for index, (column, canonical, data_type, required, date_format, decimal_separator) in enumerate(reversed(mp_movement_columns), 1)
+        ] + [
+            TemplateField(id=index + 30, template_id=4, source_column=column, canonical_field=canonical, data_type=data_type, required=required, date_format=date_format, decimal_separator=decimal_separator)
+            for index, (column, canonical, data_type, required, date_format, decimal_separator) in enumerate(reversed(mp_receipt_columns), 1)
         ])
         session.commit()
 
@@ -60,6 +73,29 @@ def _submit(client: TestClient, template_id: int, batch_type: str, name: str) ->
     response = client.post("/api/v1/batches", headers=_headers(), data={"source_id": str(template_id), "template_id": str(template_id), "type": batch_type}, files={"file": (name, content, "text/csv")})
     assert response.status_code == 202
     return response.json()
+
+
+def _submit_demo(client: TestClient, template_id: int, batch_type: str, name: str) -> dict:
+    content = (DEMOS / name).read_bytes()
+    response = client.post("/api/v1/batches", headers=_headers(), data={"source_id": str(template_id), "template_id": str(template_id), "type": batch_type}, files={"file": (name, content, "text/csv")})
+    assert response.status_code == 202
+    return response.json()
+
+
+@pytest.mark.parametrize("batch_type,template_id,name,status,totals,codes", [
+    ("MOVIMIENTO", 3, "mercado-pago-movimientos-prueba.csv", "PROCESADO", {"total_rows": 3, "valid_rows": 3, "invalid_rows": 0}, []),
+    ("COMPROBANTE", 4, "mercado-pago-comprobantes-prueba.csv", "PROCESADO", {"total_rows": 3, "valid_rows": 3, "invalid_rows": 0}, []),
+    ("MOVIMIENTO", 3, "mercado-pago-movimientos-invalidos.csv", "PROCESADO_CON_ERRORES", {"total_rows": 4, "valid_rows": 1, "invalid_rows": 3}, ["FECHA_INVALIDA", "MONTO_NO_POSITIVO", "MONEDA_NO_ADMITIDA"]),
+    ("MOVIMIENTO", 3, "mercado-pago-movimientos-duplicados.csv", "PROCESADO_CON_ERRORES", {"total_rows": 3, "valid_rows": 2, "invalid_rows": 1}, ["ID_EXTERNO_DUPLICADO"]),
+    ("MOVIMIENTO", 3, "mercado-pago-movimientos-cabecera-incompatible.csv", "FALLIDO", {"total_rows": 0, "valid_rows": 0, "invalid_rows": 0}, ["CABECERA_INCOMPATIBLE"]),
+])
+def test_mercado_pago_demo_cases_use_production_templates(processing_client, batch_type, template_id, name, status, totals, codes):
+    client, _engine = processing_client
+    batch = _submit_demo(client, template_id, batch_type, name)
+    assert batch["status"] == status
+    assert batch["totals"] == totals
+    errors = client.get(f"/api/v1/batches/{batch['id']}/errors", headers=_headers()).json()
+    assert [item["code"] for item in errors["items"]] == codes
 
 
 def test_valid_movement_and_receipt_rows_persist(processing_client):

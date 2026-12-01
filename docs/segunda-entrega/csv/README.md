@@ -2,9 +2,19 @@
 
 Todos los archivos contienen datos ficticios.
 
-## Archivos por fuente
+## Demostración rápida
 
-En `templates/`:
+Los archivos públicos de demostración están en `templates/`. Para verificar los cuatro comportamientos del importador:
+
+1. Seleccionar **Movimiento > Mercado Pago** e importar `mercado-pago-movimientos-prueba.csv`: estado `PROCESADO`, 3 filas válidas.
+2. Seleccionar **Comprobante > Mercado Pago** e importar `mercado-pago-comprobantes-prueba.csv`: estado `PROCESADO`, 3 filas válidas; este par habilita propuestas automáticas.
+3. Seleccionar **Movimiento > Mercado Pago** e importar `mercado-pago-movimientos-invalidos.csv`: estado `PROCESADO_CON_ERRORES`, 1 fila válida y 3 inválidas por fecha, monto y moneda.
+4. Seleccionar **Movimiento > Mercado Pago** e importar `mercado-pago-movimientos-duplicados.csv`: estado `PROCESADO_CON_ERRORES`, 2 filas válidas y 1 duplicada por `SOURCE_ID`.
+5. Seleccionar **Movimiento > Mercado Pago** e importar `mercado-pago-movimientos-cabecera-incompatible.csv`: estado `FALLIDO`, sin filas; la cabecera pertenece al comprobante de Mercado Pago y usa `TRANSACTION_AMOUNT` en lugar de `REAL_AMOUNT`.
+
+Use una base limpia o identificadores nuevos para repetir los pasos 1–4. Si vuelve a enviar exactamente los mismos bytes, el lote completo puede quedar `DUPLICADO` antes de evaluar sus filas.
+
+## Otros archivos por fuente
 
 | Archivo | Tipo/fuente | Uso |
 |---|---|---|
@@ -15,7 +25,7 @@ En `templates/`:
 | `tienda-nube-comprobantes-prueba.csv` | Comprobante / Tienda Nube | Ventas/cobros de prueba. |
 | `arca-comprobantes-prueba.csv` | Comprobante / ARCA | Comprobantes de prueba. |
 
-Para demostrar Automáticas, importar los dos archivos de Mercado Pago. El matcher puede mostrar más de una alternativa cuando varios registros cumplen monto y ventana de fecha; confirmar una caduca las incompatibles.
+El matcher puede mostrar más de una alternativa cuando varios registros cumplen monto y ventana de fecha; confirmar una caduca las incompatibles.
 
 ## Esquemas activos
 
@@ -28,14 +38,9 @@ Para demostrar Automáticas, importar los dos archivos de Mercado Pago. El match
 
 La fuente Facturas físicas no procesa imágenes: espera el CSV producido por una herramienta OCR externa.
 
-## Fixtures canónicos
+## Fixtures internos
 
-`fixtures/` conserva ocho casos:
-
-- Movimientos/comprobantes válidos.
-- Movimientos/comprobantes inválidos.
-- Duplicados por fila.
-- Cabecera incompatible.
+Los CSV genéricos con columnas como `id_externo`, `fecha` y `monto` son entradas sintéticas exclusivas de pruebas backend. Están aislados en `backend/tests/fixtures/`; no son archivos compatibles con las fuentes activas ni deben usarse en la demostración.
 
 ## Duplicados
 

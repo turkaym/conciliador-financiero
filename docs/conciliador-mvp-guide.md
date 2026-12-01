@@ -127,13 +127,23 @@ Los datos de negocio permanecen en PostgreSQL; `localStorage` guarda solo estado
 
 ### Importación y matching
 
-1. Importar `mercado-pago-movimientos-prueba.csv` como Movimiento > Mercado Pago.
-2. Importar `mercado-pago-comprobantes-prueba.csv` como Comprobante > Mercado Pago.
-3. Revisar el resultado de ambos lotes.
+1. En una base limpia, importar `mercado-pago-movimientos-prueba.csv` como Movimiento > Mercado Pago y verificar `PROCESADO`, 3 válidas y 0 inválidas.
+2. Importar `mercado-pago-comprobantes-prueba.csv` como Comprobante > Mercado Pago y verificar `PROCESADO`, 3 válidas y 0 inválidas.
+3. Revisar el resultado de ambos lotes y sus columnas con nombres propios de Mercado Pago.
 4. Abrir Consolidado y verificar los registros.
 5. Abrir Propuestas > Automáticas y revisar las parejas lado a lado.
 
 Si los mismos bytes ya fueron importados, el lote puede quedar `DUPLICADO`. En una base compartida pueden utilizarse registros existentes.
+
+### Errores intencionales
+
+Importar cada archivo como Movimiento > Mercado Pago:
+
+| Archivo | Resultado esperado |
+|---|---|
+| `mercado-pago-movimientos-invalidos.csv` | `PROCESADO_CON_ERRORES`: 1 válida y 3 inválidas por fecha, monto y moneda. |
+| `mercado-pago-movimientos-duplicados.csv` | `PROCESADO_CON_ERRORES`: 2 válidas y 1 duplicada por `SOURCE_ID`. |
+| `mercado-pago-movimientos-cabecera-incompatible.csv` | `FALLIDO`: 0 filas; usa la cabecera activa del comprobante, incompatible con movimientos. |
 
 ### Confirmación y reversión
 
@@ -150,7 +160,7 @@ En `docs/segunda-entrega/csv/templates/`:
 - Banco Nación, Galicia y Mercado Pago para movimientos.
 - Mercado Pago, Tienda Nube y ARCA para comprobantes.
 
-En `docs/segunda-entrega/csv/fixtures/` permanecen los casos canónicos válidos, inválidos, duplicados y de estructura incompatible.
+Los casos genéricos de `backend/tests/fixtures/` son entradas sintéticas para pruebas automatizadas y no forman parte de la demostración.
 
 ## 11. Verificación técnica
 
