@@ -107,7 +107,7 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - `2525309698dd98cbee3d909ff7bdc2dc3ba9d12f` (`test(postgres): isolate integration verification`).
   - RDD assessment: `medium`, `review_due: true`, reason `slice_budget_reached` at 811 changed lines from boundary `59316d8`; native review is required before publication.
 
-- [ ] **FDC-04 — Deploy and validate the current Render revision**
+- [x] **FDC-04 — Deploy and validate the current Render revision**
   - Route: delegated direct command execution under the authorized Render target/session.
   - Trigger evidence: remote deployment, service health, database connectivity, and smoke-flow verification.
   - Acceptance:
@@ -117,13 +117,15 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
   - Verification: record exact public URLs, deployed revision, health result, and smoke evidence.
   - Evidence:
     - Authorized tooling: Render CLI `v2.40.0` authenticated successfully and resolved only blueprint `exs-dbdsm3jncjis73dcflk0` (`conciliador-financiero-mvp`) in workspace `tea-dbdpcufb9u1s73b2h470`.
-    - Blueprint state: `in_sync`, auto-sync enabled, repository `turkaym/conciliador-financiero`, branch `feat/final-mvp`, last sync `2026-10-23T21:05:21.582745Z`; associated resources are API `srv-dbdsndnavr4c7399fhkg`, frontend `srv-dbdsn37avr4c7399efrg`, and PostgreSQL `dpg-dbdsn3favr4c7399eg20-a`.
-    - Frontend deploy: exact `origin/main` commit `9e6f1afd98625edd6e2397b066bf0853974b193a` deployed as `dep-dc7c2pe8bjmc73fnn2n0`; created `2026-12-01T12:45:25.767081Z`, finished `2026-12-01T12:46:01.878408Z`, terminal status `live`. `https://conciliador-frontend-8djd.onrender.com/` returned HTTP 200 with `text/html`, title `Conciliador | Acceso`, and the application root element.
-    - API deploy: exact commit `9e6f1afd98625edd6e2397b066bf0853974b193a` built successfully as `dep-dc7c2peq1p3s73el3da0`; created `2026-12-01T12:45:25.827118Z`, finished `2026-12-01T12:46:31.570570Z`, terminal status `update_failed`. Startup failed in `app.initialize_database` because the PostgreSQL host `dpg-dbdsn3favr4c7399eg20-a` could not be resolved.
-    - Database and API health: the associated free PostgreSQL resource reports `suspended` since its last update at `2026-11-22T22:23:09.696658Z`. Render retained API deploy `dep-dbhk0nh5efls738uc5mg` on commit `b1dcd4904e9eb4fc2873cfe54f9e8a0fa4d2f97f` as nominally `live`, but two bounded `/health` requests timed out, including one after a 60-second recovery interval.
-    - Authenticated smoke: the demo login request also timed out after the recovery interval. CSV import, proposal/matching, reconciliation, audit/history, and reversal were not attempted because no authenticated API session could be established; no application or database data was changed.
-    - Final state: frontend is healthy on current `main`; API is unavailable and not on current `main`; database is suspended. FDC-04 remains incomplete pending database recovery or replacement, API redeployment, and the remaining smoke flow.
-  - Commit: deployment evidence documentation only; no deployment configuration changed.
+    - Destructive decision: after explicit user acceptance of permanent data loss, expired free database `dpg-dbdsn3favr4c7399eg20-a` was verified as the blueprint's only PostgreSQL resource, deleted, and confirmed absent by HTTP 404. No paid resource was created.
+    - Blueprint recovery: its tracked branch was changed natively from `feat/final-mvp` to `main`. Plan `exe-dc7dlqdg1s2s73b9j6sg` proposed only a free PostgreSQL 18 replacement, API `DATABASE_URL` refresh, and API/frontend branch updates; sync commit `9e6f1afd98625edd6e2397b066bf0853974b193a` ran from `2026-12-01T14:34:25.939805Z` to `2026-12-01T14:35:29.229684Z` with terminal state `success`.
+    - Database: replacement `dpg-dc7dlsjrjlhs739n470g-a` (`conciliador-db`) was created at `2026-12-01T14:34:28.087599Z` on plan `free`, PostgreSQL 18; final state `available`, not suspended, with free-tier expiry `2026-12-31T14:34:28.087599Z`.
+    - Deployments: frontend `dep-dc7dlsjrjlhs739n46ng` became `live` at `2026-12-01T14:34:41.247955Z`; API `dep-dc7dmcbrjlhs739n57e0` became `live` at `2026-12-01T14:36:43.885296Z`. Both use exact commit `9e6f1afd98625edd6e2397b066bf0853974b193a`, track `main`, and retain service IDs `srv-dbdsn37avr4c7399efrg` and `srv-dbdsndnavr4c7399fhkg`.
+    - Initialization and health: the successful API startup ran `python -m app.initialize_database` before Uvicorn, then Render health checks returned 200. This executes `database/schema.sql` for a new database and always executes `database/seed.sql`. Public `/health` returned HTTP 200 with `application/json` body `{"status":"healthy"}` before and after smoke; the frontend returned HTTP 200 with title `Conciliador | Acceso` and the application root.
+    - Authenticated smoke: demo login returned HTTP 200. Mercado Pago movement batch `1` and receipt batch `2` each returned HTTP 202, `PROCESADO`, and 3/3 valid rows with no invalid rows. Matching produced three exact smoke proposals (`1`, `2`, `3`).
+    - Reconciliation and reversal: smoke proposal `1`, derived only from batches `1` and `2`, confirmed as reconciliation `1` with status `ACTIVA`; active audit and `PROPUESTA_CONFIRMADA` history each exposed the smoke record. Reversal returned HTTP 200 and `REVERTIDA`, created reversal proposal `4`, recorded one `CONCILIACION_REVERTIDA` event with the smoke reason, and left zero active reconciliations.
+    - Final state: blueprint `in_sync` on `main`; replacement database `available`; API and frontend deploys `live`; frontend and API health reachable. All FDC-04 smoke paths were observed successfully.
+  - Commit: tracker-only deployment evidence; `render.yaml` and application code unchanged.
 
 - [ ] **FDC-05 — Complete README delivery entry points**
   - Route: delegated direct, grouped with report/deployment evidence where practical.
@@ -157,9 +159,9 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-11-30: FDC-01 completed with source-specific Mercado Pago demo cases, backend-only synthetic fixtures, focused import coverage, and professor-facing instructions.
 - 2026-11-30: FDC-02 completed locally with a disposable PostgreSQL 16 harness proving critical proposal/reconciliation triggers; publication waits for PR #21 to merge.
 - 2026-11-30: FDC-03 completed locally with a neutral-Spanish academic report, a reproducible Edge-generated 12-page PDF, explicit documentary/technical validation limits, and removal of the stale English guide PDF.
-- 2026-12-01: FDC-04 reached partial deployment evidence: current `main` is live on the frontend, while the API deployment failed because the associated Render PostgreSQL resource is suspended and unresolvable; health, login, and downstream smoke validation remain blocked.
+- 2026-12-01: FDC-04 completed after the authorized destructive reset: the expired free database was replaced by a clean free Blueprint-managed instance, the Blueprint and both services now track `main`, current commit `9e6f1af` is live, and the complete import-to-reversal smoke journey passed.
 - 2026-12-01: FDC-03 reopened by user decision; its prior evidence and review history remain valid, but Hugo Tcach's future-work contribution and a subsequent final regeneration/review are pending.
 
 ## Next step
 
-Wait for Hugo Tcach to complete the reserved future-work section, then regenerate and review the final report before deployment work resumes.
+Wait for Hugo Tcach to complete the reserved future-work section, then regenerate and review the final report before proceeding with FDC-05 delivery links.
