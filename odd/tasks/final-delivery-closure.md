@@ -125,6 +125,7 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Authenticated smoke: demo login returned HTTP 200. Mercado Pago movement batch `1` and receipt batch `2` each returned HTTP 202, `PROCESADO`, and 3/3 valid rows with no invalid rows. Matching produced three exact smoke proposals (`1`, `2`, `3`).
     - Reconciliation and reversal: smoke proposal `1`, derived only from batches `1` and `2`, confirmed as reconciliation `1` with status `ACTIVA`; active audit and `PROPUESTA_CONFIRMADA` history each exposed the smoke record. Reversal returned HTTP 200 and `REVERTIDA`, created reversal proposal `4`, recorded one `CONCILIACION_REVERTIDA` event with the smoke reason, and left zero active reconciliations.
     - Final state: blueprint `in_sync` on `main`; replacement database `available`; API and frontend deploys `live`; frontend and API health reachable. All FDC-04 smoke paths were observed successfully.
+    - Read-only re-verification at `2026-12-01T15:03:26.3870999Z`: frontend and `/health` remained HTTP 200, demo login succeeded, batches `1` and `2` remained `PROCESADO` with 3/3 valid rows, reconciliation `1` remained `REVERTIDA`, confirmation and reversal history each retained one event, and active reconciliations remained zero. Identical fixtures were not uploaded again because that would only add duplicate-batch audit rows.
   - Commit: tracker-only deployment evidence; `render.yaml` and application code unchanged.
 
 - [ ] **FDC-05 — Complete README delivery entry points**
@@ -160,6 +161,7 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-11-30: FDC-02 completed locally with a disposable PostgreSQL 16 harness proving critical proposal/reconciliation triggers; publication waits for PR #21 to merge.
 - 2026-11-30: FDC-03 completed locally with a neutral-Spanish academic report, a reproducible Edge-generated 12-page PDF, explicit documentary/technical validation limits, and removal of the stale English guide PDF.
 - 2026-12-01: FDC-04 completed after the authorized destructive reset: the expired free database was replaced by a clean free Blueprint-managed instance, the Blueprint and both services now track `main`, current commit `9e6f1af` is live, and the complete import-to-reversal smoke journey passed.
+- 2026-12-01: FDC-04 post-completion verification confirmed current service health and preserved smoke cleanup without repeating imports or creating another reconciliation.
 - 2026-12-01: FDC-03 reopened by user decision; its prior evidence and review history remain valid, but Hugo Tcach's future-work contribution and a subsequent final regeneration/review are pending.
 
 ## Next step
