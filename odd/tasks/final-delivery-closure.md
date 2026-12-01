@@ -76,8 +76,10 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Isolation: both disposable containers were removed; the direct verification container query returned no remaining container, and no development or production database was addressed.
     - Suite isolation correction: `postgresql` is a declared opt-in marker excluded by the default pytest configuration; the ordinary backend suite no longer collects an external-infrastructure failure, while marker-selected execution remains fail-closed without a safe URL.
     - Correction verification: `python -m pytest backend\tests -q` passed `49` tests with `1` PostgreSQL test deselected in `6.07s`; marker-selected execution without `POSTGRES_TEST_URL` failed closed with the required-URL error; the marker-selected harness passed `1` test in `0.32s` against PostgreSQL `16.14 (Debian 16.14-1.pgdg13+1)` and confirmed container cleanup.
-  - Commit: `58c8266` (`test(postgres): verify critical database triggers`, rebased onto merged PR #21).
-  - RDD assessment: pending refresh against merged boundary `85511b8`.
+  - Commits:
+    - `58c8266` (`test(postgres): verify critical database triggers`, rebased onto merged PR #21).
+    - `d9cd6bd` (`test(postgres): isolate integration verification`).
+  - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 358 changed lines from merged boundary `85511b8`.
 
 - [ ] **FDC-03 — Produce the final academic report**
   - Route: delegated direct.
