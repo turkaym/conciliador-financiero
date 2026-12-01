@@ -103,9 +103,11 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Reopening decision: Hugo Tcach will personally author the future-work content. Final regeneration and review must occur after his contribution, so the report is not submission-complete.
     - Reserved-section PDF: the current interim artifact was regenerated with Microsoft Edge `158.0.4370.45`; it starts with `%PDF-`, is 205,810 bytes across 12 readable pages, exposes extractable text and the existing links, and visibly leaves Hugo's future-work writing area empty.
   - Commits:
-    - `a0eb9cc6eda58367cdc3804305b52d048331dad4` (`docs(report): add final academic report`).
-    - `2525309698dd98cbee3d909ff7bdc2dc3ba9d12f` (`test(postgres): isolate integration verification`).
-  - RDD assessment: `medium`, `review_due: true`, reason `slice_budget_reached` at 811 changed lines from boundary `59316d8`; native review is required before publication.
+    - `676a3cf` (`docs(report): add final academic report`).
+    - `776d245` (`test(postgres): isolate integration verification`).
+    - `7a9ec64` (`docs(odd): record final report evidence`).
+    - `66c885a` (`docs(report): reserve future work section for Hugo`).
+  - RDD assessment: `medium`, `review_due: true`, reason `slice_budget_reached` at 545 authored changed lines excluding generated PDFs from rebased boundary `e3d81fb`; native review is required before publication.
 
 - [x] **FDC-04 — Deploy and validate the current Render revision**
   - Route: delegated direct command execution under the authorized Render target/session.
