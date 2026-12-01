@@ -99,7 +99,10 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Checks: the ordinary backend suite passed `49` tests with `1` declared PostgreSQL integration test deselected; the dedicated marker-selected harness independently passed `1` test in `0.89s` against PostgreSQL `16.14 (Debian 16.14-1.pgdg13+1)` and confirmed cleanup. Frontend passed `17` tests across `5` files, and the production build transformed `47` modules successfully.
     - Replacement: stale `docs/conciliador-mvp-guide.pdf` was removed; the Markdown guide remains unchanged.
     - Review slicing: the report source, reproducible generator, generated PDF, stale-PDF removal, and task evidence form one inseparable report work unit. The final count is 515 authored changed lines, excluding generated PDF content, so recommend `size:exception` rather than separating source from its generated artifact.
-  - Commit: pending parent closure.
+  - Commits:
+    - `a0eb9cc6eda58367cdc3804305b52d048331dad4` (`docs(report): add final academic report`).
+    - `2525309698dd98cbee3d909ff7bdc2dc3ba9d12f` (`test(postgres): isolate integration verification`).
+  - RDD assessment: `medium`, `review_due: true`, reason `slice_budget_reached` at 811 changed lines from boundary `59316d8`; native review is required before publication.
 
 - [ ] **FDC-04 — Deploy and validate the current Render revision**
   - Route: delegated direct command execution under the authorized Render target/session.
