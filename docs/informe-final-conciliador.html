@@ -341,16 +341,16 @@
       <table>
         <thead><tr><th>Área</th><th>Evidencia y resultado observado</th></tr></thead>
         <tbody>
-          <tr><td>Importación</td><td>Los tests cubren catálogos, estructuras, procesamiento, errores, duplicados y casos Mercado Pago alineados con <code>database/seed.sql</code>. El suite backend sin variable PostgreSQL informó <strong>49 passed</strong> y <strong>1 error de configuración esperado</strong> para el test real.</td></tr>
+          <tr><td>Importación</td><td>Los tests cubren catálogos, estructuras, procesamiento, errores, duplicados y casos Mercado Pago alineados con <code>database/seed.sql</code>. La suite backend ordinaria excluye por configuración el marker externo <code>postgresql</code> y aprobó sus <strong>49 pruebas</strong>.</td></tr>
           <tr><td>Matching y propuestas</td><td>Las pruebas verifican monto, moneda, ventana temporal, ranking, sincronización idempotente, confirmación y rechazo. La inspección confirma que ninguna propuesta se concilia automáticamente.</td></tr>
           <tr><td>Conciliación manual</td><td>Backend y frontend ejercitan selección de pares, persistencia de filtros y confirmación. La regla permite diferencias explícitas de fecha o monto.</td></tr>
           <tr><td>Reversión</td><td>Tests de servicio y UI cubren motivo obligatorio, conflicto por estado obsoleto, liberación de extremos, historial y regeneración según origen.</td></tr>
           <tr><td>Auditoría y exportación</td><td>Se verifican filtros, descarga CSV y remoción visual de conciliaciones revertidas. La inspección del endpoint confirma las líneas Debe/Haber y el cálculo de diferencia.</td></tr>
           <tr><td>Frontend</td><td><span class="status-ok">5 archivos y 17 pruebas aprobadas</span>; TypeScript y Vite completaron el build con 47 módulos transformados.</td></tr>
-          <tr><td>PostgreSQL real</td><td><span class="status-ok">1 prueba aprobada en 0,89 s</span> mediante contenedor aislado PostgreSQL 16. El caso ejecutó <code>database/schema.sql</code>, rechazó conciliación sin propuesta confirmada y comprobó la caducidad con fecha de decisión de una propuesta conflictiva.</td></tr>
+          <tr><td>PostgreSQL real</td><td><span class="status-ok">1 prueba aprobada en 0,89 s</span> mediante un contenedor aislado con PostgreSQL <code>16.14 (Debian 16.14-1.pgdg13+1)</code>. El caso ejecutó <code>database/schema.sql</code>, rechazó conciliación sin propuesta confirmada y comprobó la caducidad con fecha de decisión de una propuesta conflictiva.</td></tr>
         </tbody>
       </table>
-      <div class="notice evidence"><strong>Lectura correcta del suite backend.</strong> El test PostgreSQL falla de forma explícita cuando se invoca sin <code>POSTGRES_TEST_URL</code>; no se omite ni sustituye por SQLite. El script <code>scripts/test-postgresql.ps1</code> crea un entorno aislado, ejecuta el caso y elimina el contenedor aun ante fallos. Por ello se informan por separado los 49 tests que pasaron en el comando general y el test real aprobado por el harness.</div>
+      <div class="notice evidence"><strong>Dos verificaciones independientes.</strong> La suite ordinaria no ejecuta pruebas que requieren infraestructura externa. El marker declarado <code>postgresql</code> hace explícito ese límite, mientras que <code>scripts/test-postgresql.ps1</code> crea una base aislada, selecciona el marker, exige un <code>POSTGRES_TEST_URL</code> local y seguro, ejecuta el caso real y elimina el contenedor aun ante fallos. No se omite ni sustituye PostgreSQL por SQLite.</div>
     </section>
 
     <section>
