@@ -111,7 +111,9 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - `776d245` (`test(postgres): isolate integration verification`).
     - `7a9ec64` (`docs(odd): record final report evidence`).
     - `66c885a` (`docs(report): reserve future work section for Hugo`).
+    - `9e74f17` (`docs(report): incorporate Hugo future work`).
   - RDD assessment: `medium`, `review_due: true`, reason `slice_budget_reached` at 545 authored changed lines excluding generated PDFs from rebased boundary `e3d81fb`; native review is required before publication.
+  - Contribution RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 40 changed lines from boundary `a3f236e`.
 
 - [x] **FDC-04 — Deploy and validate the current Render revision**
   - Route: delegated direct command execution under the authorized Render target/session.
@@ -173,4 +175,4 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 
 ## Next step
 
-Proceed with FDC-05 delivery links after recording the contribution commit and its final RDD assessment.
+Proceed with FDC-05 delivery links and final documentation cleanup.
