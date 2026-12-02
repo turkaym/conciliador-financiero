@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informe final académico | Conciliador financiero</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #53616d;
+      --blue: #075985;
+      --blue-light: #e8f3f8;
+      --gold: #b7791f;
+      --line: #cbd5dc;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      font-size: 10.5pt;
+      line-height: 1.48;
+    }
+    body {
+      margin: 0;
+      background: white;
+    }
+    main {
+      max-width: 178mm;
+      margin: 0 auto;
+    }
+    h1, h2, h3 {
+      color: var(--blue);
+      line-height: 1.18;
+      page-break-after: avoid;
+    }
+    h1 {
+      font-size: 27pt;
+      letter-spacing: -.5pt;
+      margin: 0 0 8mm;
+    }
+    h2 {
+      font-size: 18pt;
+      margin: 11mm 0 4mm;
+      padding-bottom: 2mm;
+      border-bottom: 1px solid var(--line);
+    }
+    h3 {
+      font-size: 12.5pt;
+      margin: 6mm 0 2mm;
+    }
+    p {
+      margin: 0 0 3.2mm;
+      text-align: justify;
+      orphans: 3;
+      widows: 3;
+    }
+    ul, ol {
+      margin: 2mm 0 4mm 6mm;
+      padding-left: 5mm;
+    }
+    li {
+      margin: 1.1mm 0;
+    }
+    a {
+      color: #0369a1;
+      text-decoration: underline;
+      overflow-wrap: anywhere;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3mm 0 5mm;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 2.2mm 2.5mm;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--blue-light);
+      color: #0c4a6e;
+    }
+    code {
+      font-family: Consolas, monospace;
+      font-size: 8.7pt;
+      background: #f1f5f7;
+      padding: .2mm .8mm;
+      border-radius: 2px;
+    }
+    .cover {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16mm 5mm 8mm;
+      page-break-after: always;
+    }
+    .institution {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 14pt;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .degree {
+      color: var(--muted);
+      font-size: 12pt;
+      margin-top: 2mm;
+    }
+    .cover-rule {
+      width: 35mm;
+      border-top: 3px solid var(--gold);
+      margin: 10mm 0;
+    }
+    .subtitle {
+      font-size: 15pt;
+      color: var(--muted);
+      max-width: 130mm;
+    }
+    .metadata {
+      width: 100%;
+      font-size: 10.5pt;
+    }
+    .metadata td {
+      border-width: 0 0 1px;
+      padding: 2mm 0;
+    }
+    .metadata td:first-child {
+      width: 42mm;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .authors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8mm;
+      margin-top: 7mm;
+    }
+    .author {
+      border-left: 3px solid var(--gold);
+      padding-left: 4mm;
+    }
+    .author strong {
+      display: block;
+    }
+    .year {
+      color: var(--blue);
+      font-size: 15pt;
+      font-weight: 700;
+      text-align: right;
+    }
+    .notice {
+      border-left: 4px solid var(--gold);
+      background: #fff8e8;
+      padding: 3mm 4mm;
+      margin: 4mm 0;
+      page-break-inside: avoid;
+    }
+    .evidence {
+      border-left-color: var(--blue);
+      background: var(--blue-light);
+    }
+    .reserved-writing-area {
+      min-height: 30mm;
+      border: 1px dashed var(--line);
+      margin: 3mm 0 5mm;
+    }
+    .reserved-block {
+      page-break-inside: avoid;
+    }
+    .architecture {
+      margin: 5mm 0;
+      padding: 5mm;
+      border: 1px solid var(--line);
+      background: #f8fafb;
+      text-align: center;
+      font-weight: 600;
+      page-break-inside: avoid;
+    }
+    .architecture span {
+      display: block;
+      padding: 2mm;
+    }
+    .architecture .arrow {
+      color: var(--gold);
+      padding: 0;
+    }
+    .section-break {
+      page-break-before: always;
+    }
+    .keep {
+      page-break-inside: avoid;
+    }
+    .small {
+      font-size: 8.7pt;
+      color: var(--muted);
+    }
+    .status-ok {
+      color: #166534;
+      font-weight: 700;
+    }
+    .status-limited {
+      color: #92400e;
+      font-weight: 700;
+    }
+    @page {
+      size: A4;
+      margin: 17mm 16mm 19mm;
+    }
+    @media print {
+      main {
+        max-width: none;
+      }
+      a {
+        color: #075985;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="cover">
+      <div>
+        <div class="institution">Universidad Tecnológica Nacional</div>
+        <div class="degree">Tecnicatura Universitaria en Programación</div>
+        <div class="cover-rule"></div>
+      </div>
+      <div>
+        <h1>Conciliador financiero</h1>
+        <div class="subtitle">Informe final académico de una plataforma web para importación, propuesta, confirmación y trazabilidad de conciliaciones financieras.</div>
+      </div>
+      <div>
+        <table class="metadata" aria-label="Datos académicos">
+          <tr><td>Materia</td><td>Proyecto Final</td></tr>
+          <tr><td>Grupo</td><td>184</td></tr>
+          <tr><td>Profesora</td><td>Sofía Raia</td></tr>
+          <tr><td>Año</td><td>2026</td></tr>
+        </table>
+        <div class="authors">
+          <div class="author"><strong>Hugo Tcach</strong>Desarrollo backend</div>
+          <div class="author"><strong>Farid Salomon</strong>Desarrollo frontend</div>
+        </div>
+      </div>
+      <div class="year">Informe final · 2026</div>
+    </section>
+
+    <section>
+      <h2>Resumen ejecutivo</h2>
+      <p>El proyecto implementa un prototipo académico de conciliación financiera orientado a reunir movimientos bancarios y comprobantes provenientes de archivos CSV heterogéneos. La solución normaliza datos según plantillas versionadas, conserva los originales, detecta duplicados, genera propuestas determinísticas, exige confirmación humana y mantiene auditoría de decisiones y reversiones. El recorrido está disponible mediante una interfaz web con módulos de importación, consolidado, propuestas automáticas, conciliación manual, auditoría, exportación e historial.</p>
+      <p>La arquitectura combina un frontend React con una API FastAPI y PostgreSQL 16. Se eligió un monolito modular para mantener un despliegue y una transacción coherentes sin perder separación funcional. Las invariantes críticas no dependen solo de la interfaz o de la lógica Python: restricciones, índices parciales y triggers PostgreSQL protegen la cardinalidad 1:1, la transición de estados, la unicidad de conciliaciones activas y la caducidad de propuestas conflictivas.</p>
+      <div class="notice"><strong>Alcance de la validación.</strong> No se realizaron entrevistas, encuestas ni pruebas de campo con usuarios reales. La validación presentada es exclusivamente documental y técnica. Por lo tanto, este informe no afirma adopción, ahorro de tiempo, reducción de errores reales, validación de usabilidad, preparación productiva, cumplimiento regulatorio ni impacto de negocio.</div>
+    </section>
+
+    <section>
+      <h2>1. Problema y método de validación</h2>
+      <h3>1.1 Problema abordado</h3>
+      <p>La conciliación requiere relacionar registros de procedencias distintas: por un lado, movimientos que afectan una cuenta; por otro, comprobantes que explican esas operaciones. Los archivos pueden variar en encabezados, formatos de fecha, separadores decimales, codificación y referencias. Además, una coincidencia por importe no basta para materializar una decisión: deben conservarse el origen, la evidencia evaluada, el actor y la posibilidad de revisar o revertir el resultado.</p>
+      <p>El prototipo aborda ese problema técnico mediante importación configurable, un modelo canónico, reglas explícitas y confirmación humana. No se sostiene que el problema haya sido validado como necesidad prioritaria de un segmento argentino específico. Las fuentes consultadas acreditan que la conciliación y los reportes transaccionales existen como prácticas y productos; no acreditan demanda local para esta solución.</p>
+      <h3>1.2 Evidencia documental</h3>
+      <table>
+        <thead><tr><th>Fuente</th><th>Relevancia</th><th>Limitación para este proyecto</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately">Microsoft Learn: Reconcile bank accounts</a></td><td>Describe importación de extractos, matching automático y manual, revisión de diferencias, publicación, auditoría y deshacer conciliaciones en Business Central. Sustenta conceptualmente la necesidad de comparar fuentes y preservar intervención humana.</td><td>Documenta un producto empresarial particular y sus flujos. No evalúa este prototipo, no estudia usuarios argentinos y no demuestra demanda, usabilidad ni impacto.</td></tr>
+          <tr><td><a href="https://www.mercadopago.com.ar/developers/en/docs/reports/account-money/introduction">Mercado Pago Developers: Account money report</a></td><td>Explica que el reporte descargable reúne operaciones que afectaron el saldo y se utiliza para conciliación e historial financiero. Justifica tratar reportes de plataforma como una fuente documental posible.</td><td>Describe el reporte de Mercado Pago, no una integración implementada. Los datos de demostración del proyecto son ficticios y la fuente no prueba demanda entre usuarios argentinos.</td></tr>
+          <tr><td><a href="https://www.mercadopago.com.ar/developers/en/docs/reports/account-money/report-fields">Mercado Pago Developers: Report fields</a></td><td>Documenta identificadores, referencias, fechas, montos, moneda, tipo de transacción y otros campos. Sirve para contrastar el enfoque de plantillas y los ejemplos CSV de Mercado Pago.</td><td>El catálogo puede evolucionar y es más amplio que el subconjunto académico. No certifica compatibilidad universal ni valida los mapeos con datos reales de una cuenta.</td></tr>
+          <tr><td><a href="https://docs.stripe.com/reconciliation">Stripe Docs: Bank reconciliation</a></td><td>Muestra la relación entre pagos, depósitos bancarios, claves de matching, estados reconciliado/no reconciliado y cierre mensual. Aporta otro ejemplo documental de trazabilidad entre plataforma y banco.</td><td>La función documentada se limita a cuentas directas de Estados Unidos con pagos automáticos. No es evidencia del mercado argentino ni de aplicabilidad regulatoria o productiva del prototipo.</td></tr>
+        </tbody>
+      </table>
+      <h3>1.3 Evidencia técnica</h3>
+      <p>La validación técnica se realizó mediante inspección del esquema, seed, backend, frontend y documentación; pruebas automatizadas de API y componentes; compilación del frontend; casos CSV alineados con plantillas activas; y una prueba aislada que ejecuta el esquema y sus triggers sobre PostgreSQL 16 real. Esta evidencia permite afirmar qué comportamiento está implementado y qué verificaciones pasaron en el entorno local, pero no permite inferir resultados operativos reales.</p>
+    </section>
+
+    <section class="section-break">
+      <h2>2. Objetivos y alcance implementado</h2>
+      <h3>2.1 Objetivo general</h3>
+      <p>Construir un MVP académico que permita importar movimientos y comprobantes, detectar relaciones posibles, confirmar o formar conciliaciones, revertirlas de manera trazable y consultar el historial, preservando integridad y evidencia técnica reproducible.</p>
+      <h3>2.2 Objetivos específicos</h3>
+      <ul>
+        <li>Adaptar archivos CSV de fuentes configuradas a un modelo canónico sin perder los datos originales.</li>
+        <li>Validar estructura y filas, y evitar duplicación por archivo o registro.</li>
+        <li>Proponer coincidencias 1:1 explicables bajo reglas determinísticas y sin confirmación autónoma.</li>
+        <li>Permitir decisiones automáticas asistidas y conciliaciones manuales explícitas.</li>
+        <li>Conservar actor, fecha, motivo, procedencia, estados y eventos para auditoría y reversión.</li>
+        <li>Probar las invariantes críticas tanto en la aplicación como en PostgreSQL.</li>
+      </ul>
+      <h3>2.3 Alcance efectivamente implementado</h3>
+      <table>
+        <thead><tr><th>Incluido</th><th>No incluido</th></tr></thead>
+        <tbody><tr><td>Acceso con usuario demo; catálogos y plantillas; CSV con UTF-8/CP1252 y delimitadores comunes; normalización regional; deduplicación; consolidado; propuestas; conciliación automática asistida y manual; auditoría, reversión, historial y exportación contable.</td><td>Conexión directa a bancos o plataformas; OCR interno; multimoneda; egresos; relaciones 1:N o N:M; roles avanzados; recuperación de contraseña; multi-tenancy; operación productiva y validación regulatoria.</td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Modelo de dominio y reglas críticas</h2>
+      <p>El dominio separa procedencia, ingestión, registro canónico y decisión. <strong>Usuario</strong> atribuye lotes y acciones; <strong>Fuente de datos</strong> identifica el origen; <strong>Plantilla de importación</strong> y sus campos versionan el mapeo; <strong>Lote de carga</strong> conserva cada intento; y <strong>Registro importado</strong> mantiene el JSON original inmutable. Cada registro válido posee exactamente un subtipo: <strong>Movimiento bancario</strong> o <strong>Comprobante</strong>.</p>
+      <p>Una <strong>Propuesta de conciliación</strong> vincula un movimiento con un comprobante y conserva regla, normalizador, huella, puntaje, diferencia de días, explicación y procedencia. Una <strong>Conciliación</strong> materializa la confirmación humana y su eventual reversión. <strong>Error de validación</strong> explica fallos de lote o fila, mientras <strong>Evento de historial</strong> registra decisiones y reversiones.</p>
+      <table>
+        <thead><tr><th>Regla</th><th>Protección implementada</th></tr></thead>
+        <tbody>
+          <tr><td>Matching automático solo para ARS, monto exacto y fecha dentro de ±3 días inclusive.</td><td>Evaluador determinístico; la referencia normalizada ordena y explica, pero no habilita por sí sola.</td></tr>
+          <tr><td>La confirmación siempre es humana y cada extremo integra como máximo una conciliación activa.</td><td>Servicio transaccional, locks por ID, índices únicos parciales y trigger de conciliación activa.</td></tr>
+          <tr><td>Confirmar una propuesta caduca otras propuestas generadas que compartan un extremo.</td><td>Actualización en la transacción y trigger PostgreSQL verificado en FDC-02.</td></tr>
+          <tr><td>Rechazar o revertir requiere motivo; las transiciones terminales no se reabren.</td><td>Validación de servicio, constraints de estado y eventos con actor y fecha.</td></tr>
+          <tr><td>Una reversión automática genera una propuesta nueva; una manual libera los registros.</td><td>Procedencia XOR por lote o reversión, huella histórica y ramas explícitas en el servicio.</td></tr>
+          <tr><td>Errores o duplicados de fila no invalidan las filas válidas del lote.</td><td>Persistencia por fila, estados terminales de lote y referencias al registro original.</td></tr>
+          <tr><td>La conciliación manual admite diferencias de monto o fecha por decisión explícita.</td><td>Regla <code>manual-v1</code>; la diferencia se expone en la exportación, sin motivo estructurado específico.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-break">
+      <h2>4. Arquitectura y justificación</h2>
+      <div class="architecture" aria-label="Arquitectura de tres niveles">
+        <span>React 19 + TypeScript + Vite · experiencia y estado de interfaz</span>
+        <span class="arrow">↓ API HTTP autenticada</span>
+        <span>FastAPI + Pydantic + SQLAlchemy · casos de uso y transacciones</span>
+        <span class="arrow">↓ SQL y restricciones</span>
+        <span>PostgreSQL 16 · persistencia, concurrencia, integridad y trazabilidad</span>
+      </div>
+      <p>Se adoptó un <strong>monolito modular</strong> porque el alcance académico necesita desplegar una sola API y mantener confirmación, caducidad, reversión y eventos dentro de límites transaccionales claros. Separar servicios distribuibles habría agregado coordinación y fallos parciales sin una necesidad validada. La modularidad se conserva por capacidad: acceso, catálogos, importación, consultas, propuestas y conciliación.</p>
+      <p>El frontend desacopla presentación y API tipada. React resuelve navegación protegida, estados de carga y error, persistencia local de filtros y flujos de decisión. FastAPI expone contratos explícitos y Pydantic valida entradas y respuestas. SQLAlchemy coordina consultas y locks, pero PostgreSQL es la última barrera de integridad: tipos numéricos exactos, claves foráneas, checks, índices parciales y triggers sostienen invariantes aun si una ruta de aplicación fuera incorrecta.</p>
+      <p>Las fechas de negocio se modelan como <code>DATE</code>, los eventos como <code>TIMESTAMPTZ</code> en UTC y los importes como <code>NUMERIC(18,2)</code>. Las huellas SHA-256 de archivo, fila y evaluación hacen reproducible la deduplicación sin confundir normalización mutable con evidencia original.</p>
+    </section>
+
+    <section>
+      <h2>5. Implementación por módulo</h2>
+      <table>
+        <thead><tr><th>Módulo</th><th>Implementación observada</th></tr></thead>
+        <tbody>
+          <tr><td>Acceso</td><td>Usuario demo pre-registrado, contraseña Argon2 y token bearer JWT. Las consultas y decisiones se acotan al propietario de los lotes.</td></tr>
+          <tr><td>Catálogos e importación</td><td>La fuente y el tipo resuelven la plantilla activa. El parser admite formatos definidos por campo, conserva bytes y originales, informa errores por fila y evita duplicados internos e históricos.</td></tr>
+          <tr><td>Consolidado</td><td>Consulta paginada de movimientos y comprobantes con filtros, orden y estado por pestaña persistido para cada usuario en <code>localStorage</code>.</td></tr>
+          <tr><td>Propuestas</td><td>Generación tras importación, reversión o sincronización. El evaluador exige elegibilidad, calcula explicación y ranking, y suprime evaluaciones idénticas ya generadas o rechazadas.</td></tr>
+          <tr><td>Conciliación</td><td>Confirmación de propuesta y formación manual 1:1 con revalidación, locks ordenados, actualización de extremos y registro de evento en la misma transacción.</td></tr>
+          <tr><td>Auditoría y exportación</td><td>Filtros por fechas, fuentes, monto, referencia, lote y origen. El CSV emite dos líneas por conciliación: movimiento al Debe y comprobante al Haber, incluyendo diferencia.</td></tr>
+          <tr><td>Reversión e historial</td><td>La reversión exige motivo, libera extremos, conserva la conciliación histórica y regenera propuesta solo cuando el origen fue automático. El historial presenta actor, fecha, motivo y objetivo.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-break">
+      <h2>6. Verificación técnica</h2>
+      <p>Los siguientes resultados corresponden a ejecuciones locales observadas el 30 de noviembre de 2026 sobre esta rama. No son métricas de producción.</p>
+      <table>
+        <thead><tr><th>Área</th><th>Evidencia y resultado observado</th></tr></thead>
+        <tbody>
+          <tr><td>Importación</td><td>Los tests cubren catálogos, estructuras, procesamiento, errores, duplicados y casos Mercado Pago alineados con <code>database/seed.sql</code>. La suite backend ordinaria excluye por configuración el marker externo <code>postgresql</code> y aprobó sus <strong>49 pruebas</strong>.</td></tr>
+          <tr><td>Matching y propuestas</td><td>Las pruebas verifican monto, moneda, ventana temporal, ranking, sincronización idempotente, confirmación y rechazo. La inspección confirma que ninguna propuesta se concilia automáticamente.</td></tr>
+          <tr><td>Conciliación manual</td><td>Backend y frontend ejercitan selección de pares, persistencia de filtros y confirmación. La regla permite diferencias explícitas de fecha o monto.</td></tr>
+          <tr><td>Reversión</td><td>Tests de servicio y UI cubren motivo obligatorio, conflicto por estado obsoleto, liberación de extremos, historial y regeneración según origen.</td></tr>
+          <tr><td>Auditoría y exportación</td><td>Se verifican filtros, descarga CSV y remoción visual de conciliaciones revertidas. La inspección del endpoint confirma las líneas Debe/Haber y el cálculo de diferencia.</td></tr>
+          <tr><td>Frontend</td><td><span class="status-ok">5 archivos y 17 pruebas aprobadas</span>; TypeScript y Vite completaron el build con 47 módulos transformados.</td></tr>
+          <tr><td>PostgreSQL real</td><td><span class="status-ok">1 prueba aprobada en 0,89 s</span> mediante un contenedor aislado con PostgreSQL <code>16.14 (Debian 16.14-1.pgdg13+1)</code>. El caso ejecutó <code>database/schema.sql</code>, rechazó conciliación sin propuesta confirmada y comprobó la caducidad con fecha de decisión de una propuesta conflictiva.</td></tr>
+        </tbody>
+      </table>
+      <div class="notice evidence"><strong>Dos verificaciones independientes.</strong> La suite ordinaria no ejecuta pruebas que requieren infraestructura externa. El marker declarado <code>postgresql</code> hace explícito ese límite, mientras que <code>scripts/test-postgresql.ps1</code> crea una base aislada, selecciona el marker, exige un <code>POSTGRES_TEST_URL</code> local y seguro, ejecuta el caso real y elimina el contenedor aun ante fallos. No se omite ni sustituye PostgreSQL por SQLite.</div>
+    </section>
+
+    <section>
+      <h2>7. Resultados y límites de interpretación</h2>
+      <h3>7.1 Resultados técnicos observados</h3>
+      <ul>
+        <li>Existe un recorrido implementado desde la importación CSV hasta la consulta, propuesta, conciliación, auditoría, exportación y reversión.</li>
+        <li>El modelo conserva evidencia original y procedencia, y restringe estados e invariantes mediante aplicación y base de datos.</li>
+        <li>Los casos automatizados observados verifican backend, frontend, build y triggers reales con los resultados detallados en la sección anterior.</li>
+        <li>Los CSV de demostración de Mercado Pago usan encabezados y formatos definidos por las plantillas activas del seed.</li>
+      </ul>
+      <h3>7.2 Resultados de negocio no validados</h3>
+      <p>No se midieron tiempos de operación, errores contables reales, satisfacción, aprendizaje, intención de uso, adopción ni retorno económico. Tampoco se realizaron comparaciones con un proceso manual en una organización. En consecuencia, el proyecto no demuestra ahorro de tiempo, reducción de errores del mundo real, usabilidad validada ni impacto de negocio. Esos resultados requerirían trabajo de campo y un protocolo de medición posterior.</p>
+    </section>
+
+    <section class="section-break">
+      <h2>8. Limitaciones</h2>
+      <ul>
+        <li><strong>Sin validación de campo:</strong> no hubo entrevistas, encuestas ni pruebas con usuarios reales.</li>
+        <li><strong>Uso académico:</strong> las credenciales, cuentas y datos son ficticios y solo sirven para demostración.</li>
+        <li><strong>Matching acotado:</strong> la propuesta automática es 1:1, exige ARS, monto exacto y diferencia temporal máxima de tres días.</li>
+        <li><strong>Sin integraciones reales:</strong> los archivos se cargan manualmente; no existen conexiones a bancos, Mercado Pago, Tienda Nube ni ARCA.</li>
+        <li><strong>OCR externo:</strong> las facturas físicas deben convertirse a CSV fuera de la aplicación; el sistema no procesa imágenes ni PDF.</li>
+        <li><strong>Diferencias manuales:</strong> la conciliación manual permite montos distintos y exporta la diferencia, pero no captura una justificación estructurada específica para esa diferencia. La acción humana queda registrada, no su fundamento contable detallado.</li>
+        <li><strong>Seguridad y operación:</strong> no hay roles avanzados, recuperación de contraseña, multi-tenancy, monitoreo productivo ni evaluación de amenazas completa.</li>
+        <li><strong>Sin afirmación regulatoria:</strong> no se evaluó cumplimiento contable, fiscal, bancario ni de protección de datos para uso real.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Implementado y trabajo futuro</h2>
+      <h3>9.1 Implementado en el MVP</h3>
+      <table>
+        <thead><tr><th>Capacidades implementadas</th></tr></thead>
+        <tbody>
+          <tr><td>CSV por plantillas versionadas, validación y deduplicación.</td></tr>
+          <tr><td>Modelo canónico 1:1 y matching ARS determinístico.</td></tr>
+          <tr><td>Confirmación humana, conciliación manual y reversión.</td></tr>
+          <tr><td>Auditoría, historial y exportación CSV.</td></tr>
+          <tr><td>Pruebas locales y trigger crítico en PostgreSQL 16.</td></tr>
+          <tr><td>Blueprint de despliegue académico.</td></tr>
+          <tr><td>Validación documental y técnica.</td></tr>
+        </tbody>
+      </table>
+      <h3>9.2 Trabajo futuro</h3>
+      <p>Los siguientes evolutivos amplían el circuito funcional del MVP. Su implementación requeriría validación con usuarios, definición de contratos con proveedores externos y revisión contable, fiscal y de seguridad antes de utilizar datos reales.</p>
+
+      <p><strong>Detalle de cuentas bancarias y conexión con Prometeo.</strong> Se propone incorporar un módulo de cuentas bancarias que identifique entidad, titularidad, moneda, alias, CBU o identificador equivalente y estado de sincronización. La conexión con Prometeo permitiría obtener movimientos de las cuentas autorizadas sin depender exclusivamente de archivos CSV. El usuario debería vincular y administrar sus cuentas, consultar la última sincronización, resolver errores de conexión y conservar el origen de cada movimiento. Los datos recibidos atravesarían las mismas validaciones, normalización, deduplicación y trazabilidad que hoy se aplican a las importaciones.</p>
+
+      <p><strong>Integración mediante API con ARCA.</strong> La integración permitiría sincronizar información fiscal y comprobantes asociados a las operaciones de la empresa, evitando cargas manuales repetitivas. El módulo debería informar el período consultado, el estado de cada sincronización y los registros incorporados, actualizados o rechazados. También tendría que conservar el identificador externo y la respuesta de origen para prevenir duplicados y facilitar la auditoría. El alcance concreto de transferencias, comprobantes y demás datos disponibles dependerá de los servicios, permisos y contratos que ARCA habilite para cada contribuyente.</p>
+
+      <p><strong>Módulo de pagos asociado a cuentas bancarias.</strong> Se plantea agregar un circuito para preparar órdenes de pago vinculadas con una cuenta bancaria, agrupar beneficiarios y controlar importes, fechas, conceptos y estados de autorización. Como alternativa a una integración bancaria directa, el sistema podría exportar archivos TXT con el diseño exigido por cada entidad para su ingesta masiva. Cada formato debería estar versionado y validarse antes de la descarga. La generación del archivo no implicaría que el pago fue ejecutado: el resultado continuaría pendiente hasta recibir una confirmación o extracto del banco.</p>
+
+      <p><strong>Creación manual desde el ERP.</strong> El ERP podría permitir crear comprobantes y otros registros operativos sin requerir una importación previa. El alta debería capturar fecha, importe, moneda, contraparte, referencia, tipo y documentación relacionada, además de identificar al usuario y el momento de creación. Estos registros ingresarían al mismo consolidado y quedarían disponibles para conciliación, pero conservarían un origen manual claramente distinguible del origen importado o sincronizado.</p>
+
+      <p><strong>Módulo de retenciones, percepciones y ajustes.</strong> Este evolutivo permitiría conciliar un movimiento bancario neto con un comprobante de importe mayor cuando la diferencia tenga una causa identificable. No se trataría de aceptar una tolerancia arbitraria, sino de demostrar una igualdad explicada entre el comprobante, el movimiento y uno o más ajustes:</p>
+      <div class="notice evidence"><strong>Regla funcional propuesta.</strong> Importe del comprobante = importe neto del movimiento bancario + suma de retenciones, percepciones, tasas o comisiones asociadas.</div>
+      <p>El modelo conservaría la relación principal 1:1 entre movimiento y comprobante, pero admitiría varios ajustes vinculados a esa conciliación. Cubriría, entre otros, los siguientes casos:</p>
+      <ul>
+        <li><strong>Retención emitida:</strong> la empresa actúa como agente de retención, cancela un comprobante por su valor bruto, paga al proveedor un importe neto menor y conserva la diferencia para ingresarla posteriormente al organismo fiscal correspondiente.</li>
+        <li><strong>Retención sufrida:</strong> un cliente u otro agente paga a la empresa un importe menor que el comprobante porque retuvo una parte en concepto de impuestos, tasas o regímenes aplicables.</li>
+        <li><strong>Comisiones:</strong> un banco, una plataforma de cobro u otro intermediario descuenta gastos antes de acreditar el importe neto en la cuenta.</li>
+      </ul>
+      <p>Cada ajuste debería registrar como mínimo su tipo, concepto, jurisdicción u organismo, agente interviniente, base de cálculo, alícuota, importe y período de vigencia. También podría incorporar de manera opcional un certificado, una liquidación o una referencia externa; el respaldo documental no sería obligatorio para completar la operación, pero su ausencia debería quedar visible en Auditoría.</p>
+      <p>Las reglas podrían provenir de un catálogo administrado en el ERP, de padrones provinciales o de una carga puntual del usuario. El sistema compararía la diferencia observada con las reglas vigentes y propondría los ajustes posibles, pero no confirmaría la conciliación automáticamente. El operador revisaría los componentes, modificaría o completaría la propuesta y confirmaría la relación de manera explícita.</p>
+      <p>La conciliación resultante debería mostrar por separado el valor bruto del comprobante, el importe bancario neto y el detalle de ajustes que explica la diferencia. Esta información se conservaría en el historial para que la operación pueda reconstruirse y revertirse. En una primera etapa, los ajustes aportarían explicación y trazabilidad dentro del conciliador, sin generar líneas adicionales en la exportación contable actual.</p>
+    </section>
+
+    <section>
+      <h2>10. Despliegue y acceso a la demostración</h2>
+      <p>El archivo <code>render.yaml</code> declara un blueprint compuesto por PostgreSQL administrado, una API web Python y un sitio estático. La API instala el paquete, inicializa el esquema y seed de forma idempotente, inicia Uvicorn, expone <code>/health</code> y recibe la conexión de la base, un secreto JWT generado y CORS configurable. El frontend ejecuta <code>npm ci && npm run build</code>, publica <code>dist</code> y recibe la URL base de la API.</p>
+      <p>La evidencia histórica del 30 de octubre de 2026 registra las URL <a href="https://conciliador-api-bym3.onrender.com">https://conciliador-api-bym3.onrender.com</a> y <a href="https://conciliador-frontend-8djd.onrender.com">https://conciliador-frontend-8djd.onrender.com</a>. Esas direcciones se documentan como antecedente, <strong>no como prueba de disponibilidad actual ni de que ejecuten esta revisión</strong>. La comprobación de revisión desplegada, salud y recorrido remoto está pendiente del work unit FDC-04.</p>
+      <p><strong>Video de presentación:</strong> <a href="https://drive.google.com/file/d/1Ij-BFile75mecSgLqLdgR526CwpxzsJm/view?usp=sharing">ver demostración directa en Google Drive</a>.</p>
+    </section>
+
+    <section class="section-break">
+      <h2>11. Conclusiones</h2>
+      <p>El proyecto alcanza su objetivo técnico académico: integra fuentes CSV configurables en un modelo trazable, propone coincidencias bajo reglas visibles, conserva la decisión humana y protege las invariantes principales con transacciones y PostgreSQL. La combinación de módulos simples y una base relacional fuerte resulta adecuada para el alcance observado, porque permite revisar el recorrido completo sin introducir coordinación distribuida innecesaria.</p>
+      <p>La evidencia permite sostener que los comportamientos descritos existen y que las verificaciones informadas fueron observadas localmente. No permite concluir que la solución sea deseada, usable o efectiva en una operación real. La continuación responsable requiere validar primero el problema y los flujos con participantes reales, definir métricas antes de medirlas y recién después evaluar ampliaciones funcionales o preparación productiva.</p>
+    </section>
+
+    <section>
+      <h2>12. Referencias</h2>
+      <ol>
+        <li>Microsoft Learn. <em>Reconcile bank accounts - Business Central</em>. <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately">https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately</a>. Consulta: 30 de noviembre de 2026.</li>
+        <li>Mercado Pago Developers. <em>Account money report</em>. <a href="https://www.mercadopago.com.ar/developers/en/docs/reports/account-money/introduction">https://www.mercadopago.com.ar/developers/en/docs/reports/account-money/introduction</a>. Consulta: 30 de noviembre de 2026.</li>
+        <li>Mercado Pago Developers. <em>Report fields</em>. <a href="https://www.mercadopago.com.ar/developers/en/docs/reports/account-money/report-fields">https://www.mercadopago.com.ar/developers/en/docs/reports/account-money/report-fields</a>. Consulta: 30 de noviembre de 2026.</li>
+        <li>Stripe Docs. <em>Bank reconciliation</em>. <a href="https://docs.stripe.com/reconciliation">https://docs.stripe.com/reconciliation</a>. Consulta: 30 de noviembre de 2026.</li>
+        <li>Repositorio del proyecto. <code>README.md</code>, <code>database/schema.sql</code>, <code>database/seed.sql</code>, <code>backend/app/</code>, <code>frontend/src/</code>, <code>backend/tests/</code>, <code>docs/segunda-entrega/</code>, <code>render.yaml</code> y evidencia ODD FDC-01/FDC-02. Revisión local: 30 de noviembre de 2026.</li>
+      </ol>
+      <p class="small">Fuente reproducible del documento: <code>docs/informe-final-conciliador.html</code>. Generación sin red: <code>powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1</code>.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -81,7 +81,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - `d9cd6bd` (`test(postgres): isolate integration verification`).
   - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 358 changed lines from merged boundary `85511b8`.
 
-- [ ] **FDC-03 — Produce the final academic report**
+- [x] **FDC-03 — Produce the final academic report**
+  - Status: completed after incorporating Hugo Tcach's future-work contribution and regenerating and structurally verifying the final PDF.
   - Route: delegated direct.
   - Trigger evidence: research, synthesis, report source, generated PDF, and cross-document consistency require broad context.
   - Acceptance:
@@ -91,9 +92,30 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - A reproducible generation command or script.
     - Stale `docs/conciliador-mvp-guide.pdf` is replaced or removed.
   - Verification: PDF opens, text is extractable, links resolve, and source/PDF claims match the repository.
-  - Commit: pending.
+  - Evidence:
+    - Source: `docs/informe-final-conciliador.html` provides the supplied academic metadata, executive summary, validation boundary, actual scope, domain and rules, justified architecture, module implementation, verification, results, limitations, implemented-work record, Hugo Tcach's future-work contribution, deployment status, video, conclusions, and references in neutral Spanish.
+    - Validation boundary: the report explicitly states that no interviews, surveys, or real-user field validation occurred; documentary sources establish process and format context but do not prove demand among Argentine users or any business outcome.
+    - Prior PDF: `docs/informe-final-conciliador.pdf` was regenerated locally as 12 readable pages; text extraction succeeded, required links were rendered as hyperlinks, the file started with `%PDF-`, and its corrected observed size was 204,791 bytes.
+    - Toolchain: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1` completed with Microsoft Edge `158.0.4370.45`, without network access or package installation.
+    - Checks: the ordinary backend suite passed `49` tests with `1` declared PostgreSQL integration test deselected; the dedicated marker-selected harness independently passed `1` test in `0.89s` against PostgreSQL `16.14 (Debian 16.14-1.pgdg13+1)` and confirmed cleanup. Frontend passed `17` tests across `5` files, and the production build transformed `47` modules successfully.
+    - Replacement: stale `docs/conciliador-mvp-guide.pdf` was removed; the Markdown guide remains unchanged.
+    - Review slicing: the report source, reproducible generator, generated PDF, stale-PDF removal, and task evidence form one inseparable report work unit. The final count is 515 authored changed lines, excluding generated PDF content, so recommend `size:exception` rather than separating source from its generated artifact.
+    - Reopening decision: Hugo Tcach will personally author the future-work content. Final regeneration and review must occur after his contribution, so the report is not submission-complete.
+    - Reserved-section PDF: the current interim artifact was regenerated with Microsoft Edge `158.0.4370.45`; it starts with `%PDF-`, is 205,810 bytes across 12 readable pages, exposes extractable text and the existing links, and visibly leaves Hugo's future-work writing area empty.
+    - Hugo contribution: the received local HTML was compared against the repository source before transplantation; its only content difference was section `9.2 Trabajo futuro`. The incorporated section proposes bank-account detail and Prometeo connectivity, ARCA API integration, bank-linked payments with versioned TXT export, manual ERP records, and explained reconciliation adjustments for retentions, perceptions, fees, and commissions.
+    - Differential verification: `git diff --no-index -- docs/informe-final-conciliador.html C:/Users/marco/Downloads/informe-final-conciliador.html` returned no differences after transplantation, while the repository diff against `HEAD` is confined to the `9.2` block between unchanged `9.1` and section 10 boundaries. No unrelated received-file differences were accepted.
+    - Test-first exception and structural verification: passive report content has no meaningful deterministic RED test, so differential and generated-artifact checks were used instead. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1` exited successfully with Microsoft Edge `158.0.4370.45`, produced a 216,380-byte PDF beginning with `%PDF-`, and text extraction exposed 13 readable pages with the complete `9.2` content across pages 10–12.
+    - Current boundary: the contribution is ready for its work-unit commit; no push or merge was performed. The additional-change RDD assessment is `medium`, `review_due: false`, reason `under_budget` at 38 changed lines.
+  - Commits:
+    - `676a3cf` (`docs(report): add final academic report`).
+    - `776d245` (`test(postgres): isolate integration verification`).
+    - `7a9ec64` (`docs(odd): record final report evidence`).
+    - `66c885a` (`docs(report): reserve future work section for Hugo`).
+    - `9e74f17` (`docs(report): incorporate Hugo future work`).
+  - RDD assessment: `medium`, `review_due: true`, reason `slice_budget_reached` at 545 authored changed lines excluding generated PDFs from rebased boundary `e3d81fb`; native review is required before publication.
+  - Contribution RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 40 changed lines from boundary `a3f236e`.
 
-- [ ] **FDC-04 — Deploy and validate the current Render revision**
+- [x] **FDC-04 — Deploy and validate the current Render revision**
   - Route: delegated direct command execution under the authorized Render target/session.
   - Trigger evidence: remote deployment, service health, database connectivity, and smoke-flow verification.
   - Acceptance:
@@ -101,7 +123,18 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Frontend and API health are reachable.
     - Login, representative import, proposal, reconciliation, audit, and reversal smoke paths are observed or failures are documented.
   - Verification: record exact public URLs, deployed revision, health result, and smoke evidence.
-  - Commit: N/A unless deployment documentation/configuration changes are required.
+  - Evidence:
+    - Authorized tooling: Render CLI `v2.40.0` authenticated successfully and resolved only blueprint `exs-dbdsm3jncjis73dcflk0` (`conciliador-financiero-mvp`) in workspace `tea-dbdpcufb9u1s73b2h470`.
+    - Destructive decision: after explicit user acceptance of permanent data loss, expired free database `dpg-dbdsn3favr4c7399eg20-a` was verified as the blueprint's only PostgreSQL resource, deleted, and confirmed absent by HTTP 404. No paid resource was created.
+    - Blueprint recovery: its tracked branch was changed natively from `feat/final-mvp` to `main`. Plan `exe-dc7dlqdg1s2s73b9j6sg` proposed only a free PostgreSQL 18 replacement, API `DATABASE_URL` refresh, and API/frontend branch updates; sync commit `9e6f1afd98625edd6e2397b066bf0853974b193a` ran from `2026-12-01T14:34:25.939805Z` to `2026-12-01T14:35:29.229684Z` with terminal state `success`.
+    - Database: replacement `dpg-dc7dlsjrjlhs739n470g-a` (`conciliador-db`) was created at `2026-12-01T14:34:28.087599Z` on plan `free`, PostgreSQL 18; final state `available`, not suspended, with free-tier expiry `2026-12-31T14:34:28.087599Z`.
+    - Deployments: frontend `dep-dc7dlsjrjlhs739n46ng` became `live` at `2026-12-01T14:34:41.247955Z`; API `dep-dc7dmcbrjlhs739n57e0` became `live` at `2026-12-01T14:36:43.885296Z`. Both use exact commit `9e6f1afd98625edd6e2397b066bf0853974b193a`, track `main`, and retain service IDs `srv-dbdsn37avr4c7399efrg` and `srv-dbdsndnavr4c7399fhkg`.
+    - Initialization and health: the successful API startup ran `python -m app.initialize_database` before Uvicorn, then Render health checks returned 200. This executes `database/schema.sql` for a new database and always executes `database/seed.sql`. Public `/health` returned HTTP 200 with `application/json` body `{"status":"healthy"}` before and after smoke; the frontend returned HTTP 200 with title `Conciliador | Acceso` and the application root.
+    - Authenticated smoke: demo login returned HTTP 200. Mercado Pago movement batch `1` and receipt batch `2` each returned HTTP 202, `PROCESADO`, and 3/3 valid rows with no invalid rows. Matching produced three exact smoke proposals (`1`, `2`, `3`).
+    - Reconciliation and reversal: smoke proposal `1`, derived only from batches `1` and `2`, confirmed as reconciliation `1` with status `ACTIVA`; active audit and `PROPUESTA_CONFIRMADA` history each exposed the smoke record. Reversal returned HTTP 200 and `REVERTIDA`, created reversal proposal `4`, recorded one `CONCILIACION_REVERTIDA` event with the smoke reason, and left zero active reconciliations.
+    - Final state: blueprint `in_sync` on `main`; replacement database `available`; API and frontend deploys `live`; frontend and API health reachable. All FDC-04 smoke paths were observed successfully.
+    - Read-only re-verification at `2026-12-01T15:03:26.3870999Z`: frontend and `/health` remained HTTP 200, demo login succeeded, batches `1` and `2` remained `PROCESADO` with 3/3 valid rows, reconciliation `1` remained `REVERTIDA`, confirmation and reversal history each retained one event, and active reconciliations remained zero. Identical fixtures were not uploaded again because that would only add duplicate-batch audit rows.
+  - Commit: tracker-only deployment evidence; `render.yaml` and application code unchanged.
 
 - [ ] **FDC-05 — Complete README delivery entry points**
   - Route: delegated direct, grouped with report/deployment evidence where practical.
@@ -134,7 +167,12 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-11-30: User selected successive PRs to `main` as the chain strategy.
 - 2026-11-30: FDC-01 completed with source-specific Mercado Pago demo cases, backend-only synthetic fixtures, focused import coverage, and professor-facing instructions.
 - 2026-11-30: FDC-02 completed locally with a disposable PostgreSQL 16 harness proving critical proposal/reconciliation triggers; publication waits for PR #21 to merge.
+- 2026-11-30: FDC-03 completed locally with a neutral-Spanish academic report, a reproducible Edge-generated 12-page PDF, explicit documentary/technical validation limits, and removal of the stale English guide PDF.
+- 2026-12-01: FDC-04 completed after the authorized destructive reset: the expired free database was replaced by a clean free Blueprint-managed instance, the Blueprint and both services now track `main`, current commit `9e6f1af` is live, and the complete import-to-reversal smoke journey passed.
+- 2026-12-01: FDC-04 post-completion verification confirmed current service health and preserved smoke cleanup without repeating imports or creating another reconciliation.
+- 2026-12-01: FDC-03 reopened by user decision; its prior evidence and review history remain valid, but Hugo Tcach's future-work contribution and a subsequent final regeneration/review are pending.
+- 2026-12-02: Hugo Tcach's authored section 9.2 was incorporated without accepting unrelated HTML changes, and the final 13-page PDF was regenerated and structurally verified; native review remains pending.
 
 ## Next step
 
-After PR #21 merges, rebase FDC-02 onto updated `main`, publish its independent PR, and then begin the final-report work unit.
+Proceed with FDC-05 delivery links and final documentation cleanup.
