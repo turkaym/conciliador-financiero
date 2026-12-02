@@ -403,11 +403,28 @@
           <tr><td>Validación documental y técnica.</td></tr>
         </tbody>
       </table>
-      <div class="reserved-block">
-        <h3>9.2 Trabajo futuro</h3>
-        <p>Sección reservada para la contribución de Hugo Tcach.</p>
-        <div class="reserved-writing-area" aria-label="Espacio reservado para la contribución de Hugo Tcach"></div>
-      </div>
+      <h3>9.2 Trabajo futuro</h3>
+      <p>Los siguientes evolutivos amplían el circuito funcional del MVP. Su implementación requeriría validación con usuarios, definición de contratos con proveedores externos y revisión contable, fiscal y de seguridad antes de utilizar datos reales.</p>
+
+      <p><strong>Detalle de cuentas bancarias y conexión con Prometeo.</strong> Se propone incorporar un módulo de cuentas bancarias que identifique entidad, titularidad, moneda, alias, CBU o identificador equivalente y estado de sincronización. La conexión con Prometeo permitiría obtener movimientos de las cuentas autorizadas sin depender exclusivamente de archivos CSV. El usuario debería vincular y administrar sus cuentas, consultar la última sincronización, resolver errores de conexión y conservar el origen de cada movimiento. Los datos recibidos atravesarían las mismas validaciones, normalización, deduplicación y trazabilidad que hoy se aplican a las importaciones.</p>
+
+      <p><strong>Integración mediante API con ARCA.</strong> La integración permitiría sincronizar información fiscal y comprobantes asociados a las operaciones de la empresa, evitando cargas manuales repetitivas. El módulo debería informar el período consultado, el estado de cada sincronización y los registros incorporados, actualizados o rechazados. También tendría que conservar el identificador externo y la respuesta de origen para prevenir duplicados y facilitar la auditoría. El alcance concreto de transferencias, comprobantes y demás datos disponibles dependerá de los servicios, permisos y contratos que ARCA habilite para cada contribuyente.</p>
+
+      <p><strong>Módulo de pagos asociado a cuentas bancarias.</strong> Se plantea agregar un circuito para preparar órdenes de pago vinculadas con una cuenta bancaria, agrupar beneficiarios y controlar importes, fechas, conceptos y estados de autorización. Como alternativa a una integración bancaria directa, el sistema podría exportar archivos TXT con el diseño exigido por cada entidad para su ingesta masiva. Cada formato debería estar versionado y validarse antes de la descarga. La generación del archivo no implicaría que el pago fue ejecutado: el resultado continuaría pendiente hasta recibir una confirmación o extracto del banco.</p>
+
+      <p><strong>Creación manual desde el ERP.</strong> El ERP podría permitir crear comprobantes y otros registros operativos sin requerir una importación previa. El alta debería capturar fecha, importe, moneda, contraparte, referencia, tipo y documentación relacionada, además de identificar al usuario y el momento de creación. Estos registros ingresarían al mismo consolidado y quedarían disponibles para conciliación, pero conservarían un origen manual claramente distinguible del origen importado o sincronizado.</p>
+
+      <p><strong>Módulo de retenciones, percepciones y ajustes.</strong> Este evolutivo permitiría conciliar un movimiento bancario neto con un comprobante de importe mayor cuando la diferencia tenga una causa identificable. No se trataría de aceptar una tolerancia arbitraria, sino de demostrar una igualdad explicada entre el comprobante, el movimiento y uno o más ajustes:</p>
+      <div class="notice evidence"><strong>Regla funcional propuesta.</strong> Importe del comprobante = importe neto del movimiento bancario + suma de retenciones, percepciones, tasas o comisiones asociadas.</div>
+      <p>El modelo conservaría la relación principal 1:1 entre movimiento y comprobante, pero admitiría varios ajustes vinculados a esa conciliación. Cubriría, entre otros, los siguientes casos:</p>
+      <ul>
+        <li><strong>Retención emitida:</strong> la empresa actúa como agente de retención, cancela un comprobante por su valor bruto, paga al proveedor un importe neto menor y conserva la diferencia para ingresarla posteriormente al organismo fiscal correspondiente.</li>
+        <li><strong>Retención sufrida:</strong> un cliente u otro agente paga a la empresa un importe menor que el comprobante porque retuvo una parte en concepto de impuestos, tasas o regímenes aplicables.</li>
+        <li><strong>Comisiones:</strong> un banco, una plataforma de cobro u otro intermediario descuenta gastos antes de acreditar el importe neto en la cuenta.</li>
+      </ul>
+      <p>Cada ajuste debería registrar como mínimo su tipo, concepto, jurisdicción u organismo, agente interviniente, base de cálculo, alícuota, importe y período de vigencia. También podría incorporar de manera opcional un certificado, una liquidación o una referencia externa; el respaldo documental no sería obligatorio para completar la operación, pero su ausencia debería quedar visible en Auditoría.</p>
+      <p>Las reglas podrían provenir de un catálogo administrado en el ERP, de padrones provinciales o de una carga puntual del usuario. El sistema compararía la diferencia observada con las reglas vigentes y propondría los ajustes posibles, pero no confirmaría la conciliación automáticamente. El operador revisaría los componentes, modificaría o completaría la propuesta y confirmaría la relación de manera explícita.</p>
+      <p>La conciliación resultante debería mostrar por separado el valor bruto del comprobante, el importe bancario neto y el detalle de ajustes que explica la diferencia. Esta información se conservaría en el historial para que la operación pueda reconstruirse y revertirse. En una primera etapa, los ajustes aportarían explicación y trazabilidad dentro del conciliador, sin generar líneas adicionales en la exportación contable actual.</p>
     </section>
 
     <section>

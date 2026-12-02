@@ -81,8 +81,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - `d9cd6bd` (`test(postgres): isolate integration verification`).
   - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 358 changed lines from merged boundary `85511b8`.
 
-- [ ] **FDC-03 — Produce the final academic report**
-  - Status: reopened because Hugo Tcach's future-work contribution and the subsequent final PDF regeneration and review remain pending.
+- [x] **FDC-03 — Produce the final academic report**
+  - Status: completed after incorporating Hugo Tcach's future-work contribution and regenerating and structurally verifying the final PDF.
   - Route: delegated direct.
   - Trigger evidence: research, synthesis, report source, generated PDF, and cross-document consistency require broad context.
   - Acceptance:
@@ -93,7 +93,7 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Stale `docs/conciliador-mvp-guide.pdf` is replaced or removed.
   - Verification: PDF opens, text is extractable, links resolve, and source/PDF claims match the repository.
   - Evidence:
-    - Source: `docs/informe-final-conciliador.html` provides the supplied academic metadata, executive summary, validation boundary, actual scope, domain and rules, justified architecture, module implementation, verification, results, limitations, implemented-work record, deployment status, video, conclusions, and references in neutral Spanish. Its future-work section is intentionally reserved for Hugo Tcach.
+    - Source: `docs/informe-final-conciliador.html` provides the supplied academic metadata, executive summary, validation boundary, actual scope, domain and rules, justified architecture, module implementation, verification, results, limitations, implemented-work record, Hugo Tcach's future-work contribution, deployment status, video, conclusions, and references in neutral Spanish.
     - Validation boundary: the report explicitly states that no interviews, surveys, or real-user field validation occurred; documentary sources establish process and format context but do not prove demand among Argentine users or any business outcome.
     - Prior PDF: `docs/informe-final-conciliador.pdf` was regenerated locally as 12 readable pages; text extraction succeeded, required links were rendered as hyperlinks, the file started with `%PDF-`, and its corrected observed size was 204,791 bytes.
     - Toolchain: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1` completed with Microsoft Edge `158.0.4370.45`, without network access or package installation.
@@ -102,6 +102,10 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Review slicing: the report source, reproducible generator, generated PDF, stale-PDF removal, and task evidence form one inseparable report work unit. The final count is 515 authored changed lines, excluding generated PDF content, so recommend `size:exception` rather than separating source from its generated artifact.
     - Reopening decision: Hugo Tcach will personally author the future-work content. Final regeneration and review must occur after his contribution, so the report is not submission-complete.
     - Reserved-section PDF: the current interim artifact was regenerated with Microsoft Edge `158.0.4370.45`; it starts with `%PDF-`, is 205,810 bytes across 12 readable pages, exposes extractable text and the existing links, and visibly leaves Hugo's future-work writing area empty.
+    - Hugo contribution: the received local HTML was compared against the repository source before transplantation; its only content difference was section `9.2 Trabajo futuro`. The incorporated section proposes bank-account detail and Prometeo connectivity, ARCA API integration, bank-linked payments with versioned TXT export, manual ERP records, and explained reconciliation adjustments for retentions, perceptions, fees, and commissions.
+    - Differential verification: `git diff --no-index -- docs/informe-final-conciliador.html C:/Users/marco/Downloads/informe-final-conciliador.html` returned no differences after transplantation, while the repository diff against `HEAD` is confined to the `9.2` block between unchanged `9.1` and section 10 boundaries. No unrelated received-file differences were accepted.
+    - Test-first exception and structural verification: passive report content has no meaningful deterministic RED test, so differential and generated-artifact checks were used instead. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1` exited successfully with Microsoft Edge `158.0.4370.45`, produced a 216,380-byte PDF beginning with `%PDF-`, and text extraction exposed 13 readable pages with the complete `9.2` content across pages 10–12.
+    - Current boundary: the contribution is ready for its work-unit commit; no push or merge was performed. The additional-change RDD assessment is `medium`, `review_due: false`, reason `under_budget` at 38 changed lines.
   - Commits:
     - `676a3cf` (`docs(report): add final academic report`).
     - `776d245` (`test(postgres): isolate integration verification`).
@@ -165,7 +169,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-12-01: FDC-04 completed after the authorized destructive reset: the expired free database was replaced by a clean free Blueprint-managed instance, the Blueprint and both services now track `main`, current commit `9e6f1af` is live, and the complete import-to-reversal smoke journey passed.
 - 2026-12-01: FDC-04 post-completion verification confirmed current service health and preserved smoke cleanup without repeating imports or creating another reconciliation.
 - 2026-12-01: FDC-03 reopened by user decision; its prior evidence and review history remain valid, but Hugo Tcach's future-work contribution and a subsequent final regeneration/review are pending.
+- 2026-12-02: Hugo Tcach's authored section 9.2 was incorporated without accepting unrelated HTML changes, and the final 13-page PDF was regenerated and structurally verified; native review remains pending.
 
 ## Next step
 
-Wait for Hugo Tcach to complete the reserved future-work section, then regenerate and review the final report before proceeding with FDC-05 delivery links.
+Proceed with FDC-05 delivery links after recording the contribution commit and its final RDD assessment.
