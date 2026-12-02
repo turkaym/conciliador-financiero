@@ -176,8 +176,9 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Failed probe attempts: the first four `Invoke-WebRequest` wrappers failed locally before issuing requests because nested PowerShell interpolation removed `$response` and produced `The term '=' is not recognized`; all four URLs were then checked successfully with `curl.exe`. The first inline `pypdf` command also failed with `SyntaxError: unterminated string literal` due nested quote handling; the corrected commands completed successfully.
     - Reference audit: no legacy backend-count, FDC-04-pending, current deployment-lag, or local-working-branch claims remain. The two old-guide PDF matches are intentional historical FDC-03 acceptance/removal evidence. The `PENDIENTE`, `/pending`, and `Pendientes` matches remain intentionally in the domain schema and code, tests/fixtures, compatible technical endpoint, removed-UI explanations, historical wireframe, and tracker evidence. CSV paths and fixtures were not changed.
     - Build cleanup: the production build generated untracked `frontend/tsconfig.app.tsbuildinfo` and `frontend/tsconfig.node.tsbuildinfo`; both were removed after verification because they are generated artifacts outside the authorized edit surfaces.
-    - Current boundary: branch `docs/final-submission-cleanup` remains at `a814e3d`, the merged `origin/main` boundary. FDC-06 changes are uncommitted and unpushed; the parent owns commit, publication, and review actions. PR #17 is separate, requires rebase/update against current `main`, and must not be merged unchanged.
-  - Commit: pending parent-owned work-unit commit.
+    - Current boundary: the FDC-06 cleanup work unit is committed locally on `docs/final-submission-cleanup` and remains unpushed. PR #17 is separate, requires rebase/update against current `main`, and must not be merged unchanged.
+  - Commit: `319b094` (`docs: align final submission evidence`).
+  - RDD assessment: `medium`, `review_due: false`, reason `under_budget` at 67 changed lines from merged boundary `a814e3d`.
 
 ## Progress and evidence
 
@@ -196,4 +197,4 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 
 ## Next step
 
-Parent review, work-unit commit, and publication remain; PR #17 must be rebased and updated separately before any merge decision.
+Publication remains; PR #17 must be rebased and updated separately before any merge decision.
