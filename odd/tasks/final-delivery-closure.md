@@ -151,8 +151,9 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Each required HTTPS URL appears exactly once as its intended Markdown link. The stale warning that Render could expose an earlier revision was removed after the completed FDC-04 verification; no unrelated README section was rewritten.
     - `git diff --check` passed, and visual diff inspection showed changes only in the new `Entrega final` section and removal of the stale Render warning.
     - Read-only reachability: the frontend, API documentation at `/docs`, and `/health` returned HTTP 200; the documentation rendered `Conciliador API - Swagger UI`.
-    - Current boundary: branch `docs/final-delivery-readme` remains at `57fb26f`; the README and tracker edits are unstaged and uncommitted. No commit, push, merge, PR mutation, or publication was performed.
-  - Commit: none; parent owns staging, commit, push, and publication.
+    - Current boundary: the README work unit is committed locally on `docs/final-delivery-readme`; no push, merge, PR mutation, or publication was performed.
+  - Commit: `8450aa7` (`docs(readme): add final delivery links`).
+  - RDD assessment: `passive`, `review_due: false`, reason `passive` at 34 changed lines from boundary `57fb26f`.
 
 - [ ] **FDC-06 — Remove stale references and verify the complete submission**
   - Route: delegated direct verification and bounded cleanup.
