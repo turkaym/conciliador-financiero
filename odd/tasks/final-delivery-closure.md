@@ -136,8 +136,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Read-only re-verification at `2026-12-01T15:03:26.3870999Z`: frontend and `/health` remained HTTP 200, demo login succeeded, batches `1` and `2` remained `PROCESADO` with 3/3 valid rows, reconciliation `1` remained `REVERTIDA`, confirmation and reversal history each retained one event, and active reconciliations remained zero. Identical fixtures were not uploaded again because that would only add duplicate-batch audit rows.
   - Commit: tracker-only deployment evidence; `render.yaml` and application code unchanged.
 
-- [ ] **FDC-05 — Complete README delivery entry points**
-  - Route: delegated direct, grouped with report/deployment evidence where practical.
+- [x] **FDC-05 — Complete README delivery entry points**
+  - Route: delegated direct documentation edit.
   - Trigger evidence: README claims depend on completed report and live deployment evidence.
   - Acceptance:
     - Full member names and roles.
@@ -145,8 +145,14 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Current Render frontend and API/health links.
     - Existing direct video link retained.
     - Stale deployment warning removed only after current deployment is verified.
-  - Verification: link check and visual Markdown review.
-  - Commit: pending.
+  - Verification: structural link checks, visual Markdown diff review, `git diff --check`, and bounded read-only Render reachability checks; no application test suite was run because this is a passive documentation change with no meaningful deterministic RED test.
+  - Evidence:
+    - README entry points now identify Hugo Tcach as backend developer and Farid Salomon as frontend developer, link the final PDF through the repository's stable `blob/main` path, expose the Render frontend, API documentation, and health URLs, and retain the existing direct presentation-video URL.
+    - Each required HTTPS URL appears exactly once as its intended Markdown link. The stale warning that Render could expose an earlier revision was removed after the completed FDC-04 verification; no unrelated README section was rewritten.
+    - `git diff --check` passed, and visual diff inspection showed changes only in the new `Entrega final` section and removal of the stale Render warning.
+    - Read-only reachability: the frontend, API documentation at `/docs`, and `/health` returned HTTP 200; the documentation rendered `Conciliador API - Swagger UI`.
+    - Current boundary: branch `docs/final-delivery-readme` remains at `57fb26f`; the README and tracker edits are unstaged and uncommitted. No commit, push, merge, PR mutation, or publication was performed.
+  - Commit: none; parent owns staging, commit, push, and publication.
 
 - [ ] **FDC-06 — Remove stale references and verify the complete submission**
   - Route: delegated direct verification and bounded cleanup.
@@ -171,8 +177,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-12-01: FDC-04 completed after the authorized destructive reset: the expired free database was replaced by a clean free Blueprint-managed instance, the Blueprint and both services now track `main`, current commit `9e6f1af` is live, and the complete import-to-reversal smoke journey passed.
 - 2026-12-01: FDC-04 post-completion verification confirmed current service health and preserved smoke cleanup without repeating imports or creating another reconciliation.
 - 2026-12-01: FDC-03 reopened by user decision; its prior evidence and review history remain valid, but Hugo Tcach's future-work contribution and a subsequent final regeneration/review are pending.
-- 2026-12-02: Hugo Tcach's authored section 9.2 was incorporated without accepting unrelated HTML changes, and the final 13-page PDF was regenerated and structurally verified; native review remains pending.
+- 2026-12-02: Hugo Tcach's authored section 9.2 was incorporated without accepting unrelated HTML changes, and the final 13-page PDF was regenerated and structurally verified; the contribution assessment is `medium`, `review_due: false`, reason `under_budget`.
 
 ## Next step
 
-Proceed with FDC-05 delivery links and final documentation cleanup.
+Proceed with FDC-06 stale-reference cleanup and complete-submission verification.

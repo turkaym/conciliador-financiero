@@ -2,6 +2,20 @@
 
 Proyecto académico de la Tecnicatura Universitaria en Programación (UTN). La aplicación permite importar movimientos bancarios y comprobantes, detectar coincidencias, confirmar o revertir conciliaciones y conservar trazabilidad.
 
+## Entrega final
+
+Equipo:
+
+- Hugo Tcach — desarrollo backend.
+- Farid Salomon — desarrollo frontend.
+
+Accesos:
+
+- [Informe final (PDF)](https://github.com/turkaym/conciliador-financiero/blob/main/docs/informe-final-conciliador.pdf)
+- [Aplicación web](https://conciliador-frontend-8djd.onrender.com)
+- [Documentación de la API](https://conciliador-api-bym3.onrender.com/docs)
+- [Estado de la API](https://conciliador-api-bym3.onrender.com/health)
+
 ## Video de presentación
 
 [Ver la demostración completa del proyecto](https://drive.google.com/file/d/1Ij-BFile75mecSgLqLdgR526CwpxzsJm/view?usp=sharing)
@@ -18,8 +32,6 @@ El MVP está implementado y validado localmente. La rama de trabajo incorpora:
 - Auditoría de conciliaciones activas, reversión y regeneración de coincidencias.
 - Filtros de auditoría y exportación contable CSV Debe/Haber.
 - Historial de eventos.
-
-La publicación en Render puede corresponder a una revisión anterior hasta que esta rama sea integrada y desplegada.
 
 ## Acceso de demostración
 
