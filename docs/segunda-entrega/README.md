@@ -19,6 +19,6 @@ Este paquete comenzó como diseño previo a la codificación y fue actualizado p
 - Importación por fuente, deduplicación, consolidado, conciliación automática/manual, auditoría, reversión y exportación disponibles.
 - El módulo visual Pendientes fue reemplazado por Consolidado y Propuestas > Manual.
 - La documentación de datos y diagramas conserva el diseño físico original; ante diferencias operativas, `database/schema.sql`, `database/seed.sql` y el contrato API vigente son la referencia ejecutable.
-- La última validación local registró 44 pruebas backend, 17 frontend y build aprobado.
+- La última verificación completa registró 49 pruebas backend ordinarias aprobadas con 1 prueba PostgreSQL deseleccionada, 1 prueba dedicada de triggers aprobada contra PostgreSQL 16.14, 17 pruebas frontend aprobadas y build aprobado.
 
 La aplicación es académica, utiliza datos ficticios y no debe procesar información financiera real.

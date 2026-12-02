@@ -166,13 +166,15 @@ Los casos genéricos de `backend/tests/fixtures/` son entradas sintéticas para 
 
 ```powershell
 backend\.venv\Scripts\python.exe -m pytest backend\tests -q
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-postgresql.ps1
 npm --prefix frontend test -- --run
 npm --prefix frontend run build
 ```
 
-Última validación local:
+Última verificación completa registrada:
 
-- 44 pruebas backend aprobadas.
+- Suite backend ordinaria: 49 pruebas aprobadas y 1 prueba PostgreSQL deseleccionada por configuración.
+- Harness dedicado: 1 prueba de triggers aprobada contra PostgreSQL 16.14 en un contenedor aislado.
 - 17 pruebas frontend aprobadas.
 - Build TypeScript/Vite aprobado.
 
@@ -182,4 +184,4 @@ npm --prefix frontend run build
 - No integra APIs bancarias ni plataformas externas.
 - Facturas físicas significa CSV producido previamente por OCR; no se reciben imágenes.
 - Sin IA, confirmación autónoma, roles avanzados ni multi-tenancy.
-- Despliegues públicos pueden estar detrás de la rama local hasta realizar merge y redeploy.
+- FDC-04 verificó el blueprint sincronizado con `main` y el recorrido remoto completo sobre el commit desplegado `9e6f1afd98625edd6e2397b066bf0853974b193a`; esta evidencia no implica que revisiones posteriores hayan sido desplegadas o sometidas al mismo recorrido.
