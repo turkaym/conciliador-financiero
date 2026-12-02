@@ -105,7 +105,7 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Hugo contribution: the received local HTML was compared against the repository source before transplantation; its only content difference was section `9.2 Trabajo futuro`. The incorporated section proposes bank-account detail and Prometeo connectivity, ARCA API integration, bank-linked payments with versioned TXT export, manual ERP records, and explained reconciliation adjustments for retentions, perceptions, fees, and commissions.
     - Differential verification: `git diff --no-index -- docs/informe-final-conciliador.html C:/Users/marco/Downloads/informe-final-conciliador.html` returned no differences after transplantation, while the repository diff against `HEAD` is confined to the `9.2` block between unchanged `9.1` and section 10 boundaries. No unrelated received-file differences were accepted.
     - Test-first exception and structural verification: passive report content has no meaningful deterministic RED test, so differential and generated-artifact checks were used instead. `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1` exited successfully with Microsoft Edge `158.0.4370.45`, produced a 216,380-byte PDF beginning with `%PDF-`, and text extraction exposed 13 readable pages with the complete `9.2` content across pages 10–12.
-    - Current boundary: the contribution is ready for its work-unit commit; no push or merge was performed. The additional-change RDD assessment is `medium`, `review_due: false`, reason `under_budget` at 38 changed lines.
+    - Merged boundary: Hugo's contribution was committed as `9e74f17` and merged through PR #25 in `a2cf3a1`; both are ancestors of current `origin/main` at `a814e3d`. The additional-change RDD assessment was `medium`, `review_due: false`, reason `under_budget` at 38 changed lines.
   - Commits:
     - `676a3cf` (`docs(report): add final academic report`).
     - `776d245` (`test(postgres): isolate integration verification`).
@@ -151,11 +151,11 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Each required HTTPS URL appears exactly once as its intended Markdown link. The stale warning that Render could expose an earlier revision was removed after the completed FDC-04 verification; no unrelated README section was rewritten.
     - `git diff --check` passed, and visual diff inspection showed changes only in the new `Entrega final` section and removal of the stale Render warning.
     - Read-only reachability: the frontend, API documentation at `/docs`, and `/health` returned HTTP 200; the documentation rendered `Conciliador API - Swagger UI`.
-    - Current boundary: the README work unit is committed locally on `docs/final-delivery-readme`; no push, merge, PR mutation, or publication was performed.
-  - Commit: `8450aa7` (`docs(readme): add final delivery links`).
+    - Merged boundary: the README work unit was rebased as `25ae935` and merged through PR #27 in `a814e3d`; tracker evidence was committed as `60e8534`. No FDC-06 action modified that merged review history.
+  - Commit: `25ae935` (`docs(readme): add final delivery links`).
   - RDD assessment: `passive`, `review_due: false`, reason `passive` at 34 changed lines from boundary `57fb26f`.
 
-- [ ] **FDC-06 — Remove stale references and verify the complete submission**
+- [x] **FDC-06 — Remove stale references and verify the complete submission**
   - Route: delegated direct verification and bounded cleanup.
   - Trigger evidence: repository-wide reference audit, full checks, generated artifacts, and cross-document consistency.
   - Acceptance:
@@ -164,7 +164,20 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
     - Documentation, tests, PDF, README, CSVs, and deployment tell one consistent story.
     - Every failed, skipped, or unavailable check is recorded honestly.
   - Verification: full applicable backend/frontend checks, PDF validation, repository link/reference audit, and Git cleanliness.
-  - Commit: pending.
+  - Evidence:
+    - Test-first exception: passive documentation consistency has no meaningful deterministic unit-test RED. The initial stale-string audit found five user-facing `44`-test claims, README local-working-branch wording, one current deployment-lag warning, and the report's obsolete FDC-04-pending paragraph.
+    - Claims corrected: current documents distinguish the 49-test ordinary backend suite from the dedicated PostgreSQL integration test, PostgreSQL 16.14 test infrastructure from the verified Render PostgreSQL 18 database, and bounded FDC-04/FDC-05 deployment evidence from later untested revisions.
+    - Backend ordinary suite: `python -m pytest backend\tests -q` passed `49` tests, deselected the declared external PostgreSQL test, and emitted `1` existing Starlette/httpx deprecation warning in `8.14s`.
+    - PostgreSQL harness: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-postgresql.ps1` passed `1` test with the same deprecation warning in `0.69s` against PostgreSQL `16.14 (Debian 16.14-1.pgdg13+1)` and confirmed removal of container `fdc02-postgres-16196-32cb4676`.
+    - Frontend: `npm --prefix frontend test -- --run` passed `17` tests across `5` files in `12.68s`; `npm --prefix frontend run build` transformed `47` modules and completed in `1.80s`.
+    - Report generation: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate-final-report.ps1` succeeded with Microsoft Edge `158.0.4370.45`, producing a `219,428`-byte file beginning with `%PDF-`.
+    - PDF validation: installed `pypdf` opened `13` pages and extracted `23,915` text characters. Extracted text contains the `main` blueprint statement, deployed commit `9e6f1afd98625edd6e2397b066bf0853974b193a`, PostgreSQL 18 replacement statement, and bounded later-revision warning. PDF annotations contain the frontend, API docs, API health, and presentation-video URLs; Edge normalized the frontend target with a trailing slash.
+    - Public reachability: bounded `curl.exe` checks returned HTTP `200` for the frontend (`text/html`, 470 bytes), API docs (`text/html`, 1,014 bytes), API health (`application/json`, 20-byte `{"status":"healthy"}` body), and stable GitHub report URL (`text/html`, 185,909 bytes). These checks prove reachability only, not a new remote smoke test of current `main`.
+    - Failed probe attempts: the first four `Invoke-WebRequest` wrappers failed locally before issuing requests because nested PowerShell interpolation removed `$response` and produced `The term '=' is not recognized`; all four URLs were then checked successfully with `curl.exe`. The first inline `pypdf` command also failed with `SyntaxError: unterminated string literal` due nested quote handling; the corrected commands completed successfully.
+    - Reference audit: no legacy backend-count, FDC-04-pending, current deployment-lag, or local-working-branch claims remain. The two old-guide PDF matches are intentional historical FDC-03 acceptance/removal evidence. The `PENDIENTE`, `/pending`, and `Pendientes` matches remain intentionally in the domain schema and code, tests/fixtures, compatible technical endpoint, removed-UI explanations, historical wireframe, and tracker evidence. CSV paths and fixtures were not changed.
+    - Build cleanup: the production build generated untracked `frontend/tsconfig.app.tsbuildinfo` and `frontend/tsconfig.node.tsbuildinfo`; both were removed after verification because they are generated artifacts outside the authorized edit surfaces.
+    - Current boundary: branch `docs/final-submission-cleanup` remains at `a814e3d`, the merged `origin/main` boundary. FDC-06 changes are uncommitted and unpushed; the parent owns commit, publication, and review actions. PR #17 is separate, requires rebase/update against current `main`, and must not be merged unchanged.
+  - Commit: pending parent-owned work-unit commit.
 
 ## Progress and evidence
 
@@ -179,7 +192,8 @@ Chained PRs are recommended because the forecast materially exceeds the 400-line
 - 2026-12-01: FDC-04 post-completion verification confirmed current service health and preserved smoke cleanup without repeating imports or creating another reconciliation.
 - 2026-12-01: FDC-03 reopened by user decision; its prior evidence and review history remain valid, but Hugo Tcach's future-work contribution and a subsequent final regeneration/review are pending.
 - 2026-12-02: Hugo Tcach's authored section 9.2 was incorporated without accepting unrelated HTML changes, and the final 13-page PDF was regenerated and structurally verified; the contribution assessment is `medium`, `review_due: false`, reason `under_budget`.
+- 2026-12-02: FDC-06 corrected stale documentation claims, regenerated and validated the 13-page final PDF, passed the complete local backend/frontend/PostgreSQL verification, and rechecked all four public delivery URLs.
 
 ## Next step
 
-Proceed with FDC-06 stale-reference cleanup and complete-submission verification.
+Parent review, work-unit commit, and publication remain; PR #17 must be rebased and updated separately before any merge decision.

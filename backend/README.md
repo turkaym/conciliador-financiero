@@ -5,7 +5,7 @@ API FastAPI del conciliador financiero. Implementa autenticación JWT, catálogo
 ## Requisitos
 
 - Python 3.11+
-- PostgreSQL 16
+- PostgreSQL 16 para desarrollo y para el harness de integración reproducible
 - Variables de `.env.example`, especialmente `DATABASE_URL` y `JWT_SECRET_KEY`
 
 ## Ejecución
@@ -53,6 +53,9 @@ backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --env
 
 ```powershell
 backend\.venv\Scripts\python.exe -m pytest backend\tests -q
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-postgresql.ps1
 ```
 
-Última validación: 44 pruebas aprobadas.
+La suite ordinaria excluye por configuración la prueba marcada `postgresql`, que requiere infraestructura externa. La última ejecución aprobó 49 pruebas y deseleccionó 1 prueba PostgreSQL. El segundo comando crea un contenedor descartable PostgreSQL 16, ejecuta de forma explícita esa prueba de triggers y lo elimina al finalizar; la última ejecución aprobó 1 prueba contra PostgreSQL 16.14.
+
+El entorno Render verificado en FDC-04 es independiente de este harness y utiliza PostgreSQL 18.

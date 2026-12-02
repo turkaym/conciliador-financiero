@@ -22,7 +22,7 @@ Accesos:
 
 ## Estado actual
 
-El MVP está implementado y validado localmente. La rama de trabajo incorpora:
+El MVP está implementado. La verificación técnica combina pruebas locales reproducibles con la evidencia acotada del despliegue Render registrada en FDC-04 y FDC-05. Incluye:
 
 - Importación CSV con esquema resuelto automáticamente según la fuente.
 - Validación estructural, normalización regional y deduplicación por fila.
@@ -107,10 +107,10 @@ React 19 + TypeScript + Vite
             |
 FastAPI + Pydantic + SQLAlchemy
             |
-        PostgreSQL 16
+          PostgreSQL
 ```
 
-El backend es un monolito modular. PostgreSQL aplica integridad referencial, estados, unicidad de conciliaciones activas y protección transaccional.
+El backend es un monolito modular. PostgreSQL aplica integridad referencial, estados, unicidad de conciliaciones activas y protección transaccional. La integración de triggers se verifica en un contenedor aislado PostgreSQL 16; el despliegue Render verificado en FDC-04 utiliza PostgreSQL 18.
 
 ## Ejecución local
 
@@ -157,13 +157,15 @@ La API queda en `http://localhost:8000`, el frontend en `http://localhost:5173` 
 
 ```powershell
 backend\.venv\Scripts\python.exe -m pytest backend\tests -q
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-postgresql.ps1
 npm --prefix frontend test -- --run
 npm --prefix frontend run build
 ```
 
-Última validación local de esta rama:
+Última verificación completa registrada:
 
-- 44 pruebas backend aprobadas.
+- Suite backend ordinaria: 49 pruebas aprobadas y 1 prueba de integración PostgreSQL deseleccionada por configuración.
+- Harness dedicado: 1 prueba de triggers aprobada contra PostgreSQL 16.14 en un contenedor aislado.
 - 17 pruebas frontend aprobadas.
 - Build de producción aprobado.
 

@@ -23,7 +23,7 @@
 - Los archivos son ficticios o anonimizados.
 - Los esquemas pueden evolucionar por versión sin editar datos históricos.
 - Las integraciones reales requerirían autenticación, contratos y validación adicionales.
-- La publicación en Render puede quedar detrás de la rama local hasta el siguiente despliegue.
+- FDC-04 verificó el blueprint de Render sincronizado con `main` y el recorrido remoto completo sobre el commit desplegado `9e6f1afd98625edd6e2397b066bf0853974b193a`.
 
 ## Riesgos y mitigaciones
 
@@ -34,3 +34,4 @@
 | Reversión reutiliza historia | Restricción única y nueva propuesta enlazada a la conciliación revertida. |
 | Doble ejecución del matcher | Locks e idempotencia por estado, pareja, regla y huella. |
 | Datos sensibles | Solo datos ficticios; secretos por variables de entorno. |
+| Una revisión posterior queda por delante del despliegue | Verificar commit desplegado, salud y recorrido remoto después de cada actualización; no extrapolar la evidencia acotada de FDC-04. |
