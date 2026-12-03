@@ -174,7 +174,7 @@ npm --prefix frontend run build
 Última verificación completa registrada:
 
 - Suite backend ordinaria: 49 pruebas aprobadas y 1 prueba PostgreSQL deseleccionada por configuración.
-- Harness dedicado: 1 prueba de triggers aprobada contra PostgreSQL 16.14 en un contenedor aislado.
+- Harness dedicado: 1 prueba de triggers aprobada contra PostgreSQL 16 en un contenedor aislado.
 - 17 pruebas frontend aprobadas.
 - Build TypeScript/Vite aprobado.
 

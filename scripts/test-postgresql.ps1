@@ -1,11 +1,14 @@
 param(
-    [string]$PostgresImage = "postgres:16"
+    [string]$PostgresImage = "postgres:16",
+    [string]$PythonPath = ""
 )
 
 $ErrorActionPreference = "Stop"
+$repositoryRoot = Split-Path -Parent $PSScriptRoot
 $containerName = "fdc02-postgres-$PID-$([guid]::NewGuid().ToString('N').Substring(0, 8))"
 $password = [guid]::NewGuid().ToString("N")
 $databaseName = "fdc02_trigger_test"
+$dockerAvailable = $false
 $containerStarted = $false
 $previousTestUrl = $env:POSTGRES_TEST_URL
 
@@ -17,9 +20,24 @@ function Assert-LastExitCode {
     }
 }
 
+$pythonExecutable = $PythonPath
+if (-not $pythonExecutable) {
+    $pythonCandidates = @(
+        (Join-Path $repositoryRoot "backend\.venv\Scripts\python.exe"),
+        (Join-Path $repositoryRoot "backend/.venv/bin/python")
+    )
+    $pythonExecutable = $pythonCandidates |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+        Select-Object -First 1
+}
+if (-not $pythonExecutable) {
+    $pythonExecutable = (Get-Command python -ErrorAction Stop).Source
+}
+
 try {
     & docker version --format "{{.Server.Version}}" | Out-Null
     Assert-LastExitCode "Docker availability check"
+    $dockerAvailable = $true
 
     $containerId = & docker run --detach --rm `
         --name $containerName `
@@ -58,8 +76,8 @@ try {
     $hostPort = $Matches[1]
     $env:POSTGRES_TEST_URL = "postgresql://postgres:$password@127.0.0.1:$hostPort/$databaseName"
 
-    & python -m pytest `
-        backend\tests\integration\test_postgresql_triggers.py `
+    & $pythonExecutable -m pytest `
+        (Join-Path $repositoryRoot "backend\tests\integration\test_postgresql_triggers.py") `
         -m postgresql `
         -q
     Assert-LastExitCode "PostgreSQL trigger integration test"
@@ -77,12 +95,14 @@ finally {
         Assert-LastExitCode "PostgreSQL container cleanup"
     }
 
-    $remainingContainer = & docker ps --all `
-        --filter "name=^/$containerName$" `
-        --format "{{.Names}}"
-    Assert-LastExitCode "PostgreSQL cleanup verification"
-    if ($remainingContainer) {
-        throw "Cleanup failed; container still exists: $remainingContainer"
+    if ($dockerAvailable) {
+        $remainingContainer = & docker ps --all `
+            --filter "name=^/$containerName$" `
+            --format "{{.Names}}"
+        Assert-LastExitCode "PostgreSQL cleanup verification"
+        if ($remainingContainer) {
+            throw "Cleanup failed; container still exists: $remainingContainer"
+        }
+        Write-Host "Cleanup confirmed: container $containerName was removed."
     }
-    Write-Host "Cleanup confirmed: container $containerName was removed."
 }
