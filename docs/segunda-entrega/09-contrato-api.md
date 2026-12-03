@@ -76,7 +76,7 @@ La exportación contiene `conciliacion_id`, fecha, origen, usuario, lado, cuenta
 
 ## Historial
 
-`GET /history` admite objetivo, evento y fechas, y devuelve actor, motivo, datos y timestamp.
+`GET /history` admite `event_type`, `page` y `page_size`, y devuelve objetivo, actor, motivo, datos y timestamp.
 
 ## Códigos relevantes
 

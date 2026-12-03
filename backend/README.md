@@ -56,6 +56,6 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests -q
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-postgresql.ps1
 ```
 
-La suite ordinaria excluye por configuración la prueba marcada `postgresql`, que requiere infraestructura externa. La última ejecución aprobó 49 pruebas y deseleccionó 1 prueba PostgreSQL. El segundo comando crea un contenedor descartable PostgreSQL 16, ejecuta de forma explícita esa prueba de triggers y lo elimina al finalizar; la última ejecución aprobó 1 prueba contra PostgreSQL 16.14.
+La suite ordinaria excluye por configuración la prueba marcada `postgresql`, que requiere infraestructura externa. La última ejecución aprobó 49 pruebas y deseleccionó 1 prueba PostgreSQL. El segundo comando crea un contenedor descartable PostgreSQL 16, ejecuta de forma explícita esa prueba de triggers y lo elimina al finalizar; la verificación dedicada aprobó 1 prueba contra PostgreSQL 16.
 
 El entorno Render verificado en FDC-04 es independiente de este harness y utiliza PostgreSQL 18.

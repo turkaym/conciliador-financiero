@@ -16,7 +16,7 @@
 ## Evidencia ejecutable
 
 - `python -m pytest backend\tests -q`: 49 pruebas ordinarias aprobadas y 1 prueba PostgreSQL deseleccionada por configuración.
-- `scripts/test-postgresql.ps1`: 1 prueba de triggers aprobada contra PostgreSQL 16.14 en un contenedor aislado.
+- `scripts/test-postgresql.ps1`: 1 prueba de triggers aprobada contra PostgreSQL 16 en un contenedor aislado.
 - `frontend/tests`: 17 pruebas.
 - `npm --prefix frontend run build`: build de producción.
 - `database/schema.sql`: esquema inicial.
