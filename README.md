@@ -178,13 +178,21 @@ Los CSV están documentados en [docs/segunda-entrega/csv/README.md](docs/segunda
 
 ## Documentación
 
+- [Índice completo de la segunda entrega](docs/segunda-entrega/README.md)
 - [Guía funcional y de demostración](docs/conciliador-mvp-guide.md)
 - [Alcance y módulos](docs/segunda-entrega/01-alcance-y-modulos.md)
 - [Requerimientos](docs/segunda-entrega/02-requerimientos.md)
 - [Reglas de negocio](docs/segunda-entrega/03-reglas-de-negocio.md)
 - [Diseño de base de datos](docs/segunda-entrega/04-diseno-base-de-datos.md)
+- [Diccionario de datos](docs/segunda-entrega/05-diccionario-de-datos.md)
+- [Diagramas de arquitectura y dominio](docs/segunda-entrega/06-diagramas.md)
+- [Decisiones y supuestos](docs/segunda-entrega/07-decisiones-y-supuestos.md)
+- [Matriz de trazabilidad](docs/segunda-entrega/08-matriz-trazabilidad.md)
 - [Contrato API](docs/segunda-entrega/09-contrato-api.md)
 - [CSV de prueba](docs/segunda-entrega/csv/README.md)
+- [Glosario](docs/segunda-entrega/glosario.md)
+- [Wireframes y evolución visual](docs/segunda-entrega/wireframes/README.md)
+- [Base de datos](database/README.md)
 - [Backend](backend/README.md)
 - [Frontend](frontend/README.md)
 

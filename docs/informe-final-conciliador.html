@@ -165,14 +165,6 @@
       border-left-color: var(--blue);
       background: var(--blue-light);
     }
-    .reserved-writing-area {
-      min-height: 30mm;
-      border: 1px dashed var(--line);
-      margin: 3mm 0 5mm;
-    }
-    .reserved-block {
-      page-break-inside: avoid;
-    }
     .architecture {
       margin: 5mm 0;
       padding: 5mm;
@@ -189,6 +181,56 @@
     .architecture .arrow {
       color: var(--gold);
       padding: 0;
+    }
+    .diagram {
+      margin: 4mm 0 5mm;
+      padding: 4mm;
+      border: 1px solid var(--line);
+      background: #f8fafb;
+      page-break-inside: avoid;
+    }
+    .diagram-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2mm;
+      margin: 2mm 0;
+    }
+    .diagram-box {
+      flex: 1;
+      border: 1px solid #8da7b7;
+      border-radius: 4px;
+      background: white;
+      padding: 2.5mm;
+      text-align: center;
+      font-size: 8.8pt;
+      font-weight: 600;
+    }
+    .diagram-box.primary {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      color: #0c4a6e;
+    }
+    .diagram-arrow {
+      flex: 0 0 auto;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .diagram-caption, figcaption {
+      margin-top: 2mm;
+      color: var(--muted);
+      font-size: 8.5pt;
+      text-align: center;
+    }
+    .screenshot {
+      margin: 5mm 0;
+      page-break-inside: avoid;
+    }
+    .screenshot img {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 4px;
     }
     .section-break {
       page-break-before: always;
@@ -260,8 +302,37 @@
       <h2>1. Problema y método de validación</h2>
       <h3>1.1 Problema abordado</h3>
       <p>La conciliación requiere relacionar registros de procedencias distintas: por un lado, movimientos que afectan una cuenta; por otro, comprobantes que explican esas operaciones. Los archivos pueden variar en encabezados, formatos de fecha, separadores decimales, codificación y referencias. Además, una coincidencia por importe no basta para materializar una decisión: deben conservarse el origen, la evidencia evaluada, el actor y la posibilidad de revisar o revertir el resultado.</p>
+      <p>El caso que dio origen al proyecto partió de un proceso manual en el que los movimientos y comprobantes se anotaban y comparaban en un cuaderno. La revisión se volvía especialmente difícil cuando transcurrían varios días entre la emisión de un comprobante y el pago o la acreditación correspondiente. Esa distancia temporal obligaba a buscar hacia atrás, interpretar referencias incompletas y recordar decisiones anteriores sin una evidencia estructurada.</p>
+      <p>Un procedimiento manual de este tipo también queda expuesto a omisiones, transcripciones incorrectas, registros duplicados, diferencias de formato y pérdida del contexto usado para asociar dos operaciones. Cuando aparecen varias transacciones por el mismo importe, pagos agrupados o conceptos poco descriptivos, el monto deja de ser suficiente para decidir. Además, deshacer una asociación resulta difícil si no se conserva quién la realizó, qué elementos comparó y por qué motivo la modificó.</p>
       <p>El prototipo aborda ese problema técnico mediante importación configurable, un modelo canónico, reglas explícitas y confirmación humana. No se sostiene que el problema haya sido validado como necesidad prioritaria de un segmento argentino específico. Las fuentes consultadas acreditan que la conciliación y los reportes transaccionales existen como prácticas y productos; no acreditan demanda local para esta solución.</p>
-      <h3>1.2 Evidencia documental</h3>
+      <h3>1.2 Actores previstos</h3>
+      <table>
+        <thead><tr><th>Actor</th><th>Responsabilidad prevista</th></tr></thead>
+        <tbody>
+          <tr><td>Operador administrativo o contable</td><td>Importa movimientos y comprobantes, revisa propuestas, forma pares manuales y documenta reversiones.</td></tr>
+          <tr><td>Responsable financiero</td><td>Supervisa el estado de las conciliaciones, consulta diferencias y utiliza los extractos para control interno.</td></tr>
+          <tr><td>Auditor o revisor</td><td>Consulta historial, actores, motivos y evidencia de las decisiones sin alterar los registros originales.</td></tr>
+        </tbody>
+      </table>
+      <div class="notice"><strong>Límite del MVP.</strong> Estos actores describen responsabilidades conceptuales. La demostración utiliza un único usuario y no implementa permisos diferenciados por rol.</div>
+      <div class="diagram" aria-label="Diagrama de contexto y actores">
+        <div class="diagram-row">
+          <span class="diagram-box">Operador contable<br>importa y decide</span>
+          <span class="diagram-arrow">→</span>
+          <span class="diagram-box primary">Conciliador financiero<br>normaliza, propone y registra</span>
+          <span class="diagram-arrow">←</span>
+          <span class="diagram-box">Responsable financiero<br>supervisa resultados</span>
+        </div>
+        <div class="diagram-row">
+          <span class="diagram-box">Bancos y plataformas<br>archivos CSV</span>
+          <span class="diagram-arrow">→</span>
+          <span class="diagram-box primary">Evidencia trazable</span>
+          <span class="diagram-arrow">→</span>
+          <span class="diagram-box">Auditor o revisor<br>consulta historial</span>
+        </div>
+        <div class="diagram-caption">Figura 1. Contexto del sistema y actores previstos.</div>
+      </div>
+      <h3>1.3 Evidencia documental</h3>
       <table>
         <thead><tr><th>Fuente</th><th>Relevancia</th><th>Limitación para este proyecto</th></tr></thead>
         <tbody>
@@ -271,8 +342,10 @@
           <tr><td><a href="https://docs.stripe.com/reconciliation">Stripe Docs: Bank reconciliation</a></td><td>Muestra la relación entre pagos, depósitos bancarios, claves de matching, estados reconciliado/no reconciliado y cierre mensual. Aporta otro ejemplo documental de trazabilidad entre plataforma y banco.</td><td>La función documentada se limita a cuentas directas de Estados Unidos con pagos automáticos. No es evidencia del mercado argentino ni de aplicabilidad regulatoria o productiva del prototipo.</td></tr>
         </tbody>
       </table>
-      <h3>1.3 Evidencia técnica</h3>
+      <h3>1.4 Evidencia técnica</h3>
       <p>La validación técnica se realizó mediante inspección del esquema, seed, backend, frontend y documentación; pruebas automatizadas de API y componentes; compilación del frontend; casos CSV alineados con plantillas activas; y una prueba aislada que ejecuta el esquema y sus triggers sobre PostgreSQL 16 real. Esta evidencia permite afirmar qué comportamiento está implementado y qué verificaciones pasaron en el entorno local, pero no permite inferir resultados operativos reales.</p>
+      <h3>1.5 Validación de campo pendiente</h3>
+      <p>No se realizó una prueba con usuarios reales. El contraste con un contador quedó pendiente porque el flujo de conciliación debía evaluarse junto con la logística y el control de stock del caso de referencia, módulos que no forman parte de este MVP. Por ese motivo, la entrega valida la solución técnica de manera aislada y no presenta como comprobados su encaje en un circuito operativo completo, su facilidad de uso ni su impacto sobre tiempos o errores reales.</p>
     </section>
 
     <section class="section-break">
@@ -293,12 +366,27 @@
         <thead><tr><th>Incluido</th><th>No incluido</th></tr></thead>
         <tbody><tr><td>Acceso con usuario demo; catálogos y plantillas; CSV con UTF-8/CP1252 y delimitadores comunes; normalización regional; deduplicación; consolidado; propuestas; conciliación automática asistida y manual; auditoría, reversión, historial y exportación contable.</td><td>Conexión directa a bancos o plataformas; OCR interno; multimoneda; egresos; relaciones 1:N o N:M; roles avanzados; recuperación de contraseña; multi-tenancy; operación productiva y validación regulatoria.</td></tr></tbody>
       </table>
+      <h3>2.4 Cambio técnico propuesto</h3>
+      <p>El punto de partida era una comparación manual en cuaderno, dependiente de búsquedas retrospectivas y de la memoria de quien realizaba la conciliación. El prototipo reemplaza ese soporte informal por un recorrido digital reproducible: conserva los archivos y datos originales, normaliza formatos, evita duplicados, presenta candidatos bajo reglas visibles y registra confirmaciones y reversiones.</p>
+      <p>El cambio demostrado es técnico, no una mejora operativa medida. La aplicación prueba que el proceso puede centralizarse y auditarse, pero no permite afirmar todavía cuánto tiempo ahorra ni cuánto reduce errores en una organización real.</p>
     </section>
 
     <section>
       <h2>3. Modelo de dominio y reglas críticas</h2>
       <p>El dominio separa procedencia, ingestión, registro canónico y decisión. <strong>Usuario</strong> atribuye lotes y acciones; <strong>Fuente de datos</strong> identifica el origen; <strong>Plantilla de importación</strong> y sus campos versionan el mapeo; <strong>Lote de carga</strong> conserva cada intento; y <strong>Registro importado</strong> mantiene el JSON original inmutable. Cada registro válido posee exactamente un subtipo: <strong>Movimiento bancario</strong> o <strong>Comprobante</strong>.</p>
       <p>Una <strong>Propuesta de conciliación</strong> vincula un movimiento con un comprobante y conserva regla, normalizador, huella, puntaje, diferencia de días, explicación y procedencia. Una <strong>Conciliación</strong> materializa la confirmación humana y su eventual reversión. <strong>Error de validación</strong> explica fallos de lote o fila, mientras <strong>Evento de historial</strong> registra decisiones y reversiones.</p>
+      <div class="diagram" aria-label="Diagrama simplificado del modelo de dominio">
+        <div class="diagram-row">
+          <span class="diagram-box">Usuario</span><span class="diagram-arrow">1 → N</span><span class="diagram-box">Lote de carga</span><span class="diagram-arrow">1 → N</span><span class="diagram-box">Registro importado</span>
+        </div>
+        <div class="diagram-row">
+          <span class="diagram-box">Movimiento bancario</span><span class="diagram-arrow">↘</span><span class="diagram-box primary">Propuesta de conciliación</span><span class="diagram-arrow">↙</span><span class="diagram-box">Comprobante</span>
+        </div>
+        <div class="diagram-row">
+          <span class="diagram-box primary">Propuesta confirmada</span><span class="diagram-arrow">→</span><span class="diagram-box">Conciliación activa o revertida</span><span class="diagram-arrow">→</span><span class="diagram-box">Evento de historial</span>
+        </div>
+        <div class="diagram-caption">Figura 2. Relaciones principales del dominio; el esquema físico completo se encuentra en la documentación técnica.</div>
+      </div>
       <table>
         <thead><tr><th>Regla</th><th>Protección implementada</th></tr></thead>
         <tbody>
@@ -311,6 +399,16 @@
           <tr><td>La conciliación manual admite diferencias de monto o fecha por decisión explícita.</td><td>Regla <code>manual-v1</code>; la diferencia se expone en la exportación, sin motivo estructurado específico.</td></tr>
         </tbody>
       </table>
+      <div class="diagram" aria-label="Flujo de importación conciliación y reversión">
+        <div class="diagram-row"><span class="diagram-box primary">Seleccionar tipo, fuente y CSV</span></div>
+        <div class="diagram-row"><span class="diagram-arrow">↓</span></div>
+        <div class="diagram-row"><span class="diagram-box">Validar estructura y filas</span><span class="diagram-arrow">→</span><span class="diagram-box">Normalizar y deduplicar</span></div>
+        <div class="diagram-row"><span class="diagram-arrow">↓</span></div>
+        <div class="diagram-row"><span class="diagram-box">Generar propuestas automáticas</span><span class="diagram-arrow">o</span><span class="diagram-box">Seleccionar par manual</span></div>
+        <div class="diagram-row"><span class="diagram-arrow">↓ decisión humana</span></div>
+        <div class="diagram-row"><span class="diagram-box primary">Conciliar y auditar</span><span class="diagram-arrow">→</span><span class="diagram-box">Exportar o revertir con motivo</span></div>
+        <div class="diagram-caption">Figura 3. Flujo implementado desde la importación hasta la reversión.</div>
+      </div>
     </section>
 
     <section class="section-break">
@@ -321,6 +419,7 @@
         <span>FastAPI + Pydantic + SQLAlchemy · casos de uso y transacciones</span>
         <span class="arrow">↓ SQL y restricciones</span>
         <span>PostgreSQL · persistencia, concurrencia, integridad y trazabilidad</span>
+        <div class="diagram-caption">Figura 4. Arquitectura de tres niveles y responsabilidades tecnológicas.</div>
       </div>
       <p>Se adoptó un <strong>monolito modular</strong> porque el alcance académico necesita desplegar una sola API y mantener confirmación, caducidad, reversión y eventos dentro de límites transaccionales claros. Separar servicios distribuibles habría agregado coordinación y fallos parciales sin una necesidad validada. La modularidad se conserva por capacidad: acceso, catálogos, importación, consultas, propuestas y conciliación.</p>
       <p>El frontend desacopla presentación y API tipada. React resuelve navegación protegida, estados de carga y error, persistencia local de filtros y flujos de decisión. FastAPI expone contratos explícitos y Pydantic valida entradas y respuestas. SQLAlchemy coordina consultas y locks, pero PostgreSQL es la última barrera de integridad: tipos numéricos exactos, claves foráneas, checks, índices parciales y triggers sostienen invariantes aun si una ruta de aplicación fuera incorrecta.</p>
@@ -341,6 +440,30 @@
           <tr><td>Reversión e historial</td><td>La reversión exige motivo, libera extremos, conserva la conciliación histórica y regenera propuesta solo cuando el origen fue automático. El historial presenta actor, fecha, motivo y objetivo.</td></tr>
         </tbody>
       </table>
+      <h3>5.1 Dificultades técnicas y soluciones</h3>
+      <table>
+        <thead><tr><th>Dificultad</th><th>Solución implementada</th><th>Aprendizaje técnico</th></tr></thead>
+        <tbody>
+          <tr><td>CSV heterogéneos entre bancos y plataformas.</td><td>Plantillas versionadas por fuente, mapeo a campos canónicos y soporte de codificaciones, delimitadores, fechas y decimales regionales.</td><td>Separar el formato de entrada del modelo interno permite incorporar fuentes sin duplicar la lógica de negocio.</td></tr>
+          <tr><td>Duplicados dentro de un archivo o entre cargas anteriores.</td><td>Huellas estables de archivo y fila, omisión del duplicado y referencia al registro original sin detener las filas válidas.</td><td>La deduplicación debe formar parte de la persistencia y no depender solo de avisos visuales.</td></tr>
+          <tr><td>Revertir sin perder historia ni reutilizar una propuesta ya decidida.</td><td>La conciliación pasa a revertida, libera sus extremos y, cuando corresponde, genera una propuesta nueva con procedencia de reversión.</td><td>Los estados históricos terminales no deben reabrirse; una nueva evaluación necesita identidad propia.</td></tr>
+          <tr><td>Conservar el contexto del usuario al cambiar de módulo.</td><td>Filtros, pestañas y selecciones se persisten por usuario en <code>localStorage</code>, mientras los datos financieros permanecen en PostgreSQL.</td><td>El estado de interfaz y el estado de negocio requieren persistencias diferentes y límites claros.</td></tr>
+        </tbody>
+      </table>
+      <h3>5.2 Recorrido visual</h3>
+      <p>Las siguientes capturas utilizan exclusivamente datos ficticios preparados para la demostración local.</p>
+      <figure class="screenshot">
+        <img src="assets/informe/01-importar.png" alt="Módulo Importar con fuente y esquema esperado">
+        <figcaption>Figura 5. Importación de movimientos con esquema resuelto automáticamente según la fuente.</figcaption>
+      </figure>
+      <figure class="screenshot">
+        <img src="assets/informe/02-propuestas-automaticas.png" alt="Propuestas automáticas con movimiento y comprobante lado a lado">
+        <figcaption>Figura 6. Revisión de una propuesta automática antes de la confirmación humana.</figcaption>
+      </figure>
+      <figure class="screenshot">
+        <img src="assets/informe/03-auditoria.png" alt="Auditoría de conciliaciones activas">
+        <figcaption>Figura 7. Filtros de auditoría para consultar las conciliaciones registradas.</figcaption>
+      </figure>
     </section>
 
     <section class="section-break">
@@ -438,6 +561,10 @@
       <h2>11. Conclusiones</h2>
       <p>El proyecto alcanza su objetivo técnico académico: integra fuentes CSV configurables en un modelo trazable, propone coincidencias bajo reglas visibles, conserva la decisión humana y protege las invariantes principales con transacciones y PostgreSQL. La combinación de módulos simples y una base relacional fuerte resulta adecuada para el alcance observado, porque permite revisar el recorrido completo sin introducir coordinación distribuida innecesaria.</p>
       <p>La evidencia permite sostener que los comportamientos descritos existen y que las verificaciones informadas fueron observadas localmente. No permite concluir que la solución sea deseada, usable o efectiva en una operación real. La continuación responsable requiere validar primero el problema y los flujos con participantes reales, definir métricas antes de medirlas y recién después evaluar ampliaciones funcionales o preparación productiva.</p>
+      <h3>11.1 Aprendizajes del equipo</h3>
+      <p>Desde el trabajo backend, el proyecto permitió comprender que la confiabilidad de un sistema financiero no depende solamente de que una pantalla funcione. Estados explícitos, transacciones, bloqueos, restricciones y trazabilidad deben diseñarse en conjunto para que una decisión pueda confirmarse o revertirse sin corromper su historia. También mostró la importancia de probar las invariantes sobre el motor PostgreSQL real y de mantener reproducible el entorno de verificación.</p>
+      <p>Desde el trabajo frontend, el aprendizaje principal fue transformar reglas y estados complejos en un recorrido comprensible: comunicar carga, error y conflicto; comparar datos lado a lado; preservar filtros sin confundirlos con datos de negocio; y actualizar la interfaz cuando una acción vuelve obsoleta la información visible. El tipado y las pruebas de componentes ayudaron a mantener consistente el contrato con la API.</p>
+      <p>Como aprendizaje conjunto, el equipo comprobó que la documentación, los archivos de demostración y las pruebas forman parte del producto académico. El prototipo reemplaza una comparación informal en cuaderno por una base técnica trazable, pero conserva la intervención humana y reconoce que su valor operativo todavía debe validarse junto con los procesos de logística, stock y contabilidad del caso real.</p>
     </section>
 
     <section>
